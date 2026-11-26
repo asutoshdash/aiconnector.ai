@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme-init.js"></script>
+  <title>Using the LangSmith agent lake to catch false refund confirmations | AIConnector.ai</title>
+
+  <meta property="article:published_time" content="2026-11-26">
+  <meta property="article:modified_time" content="2026-11-26">
+  <meta name="author" content="AIConnector editorial">
+
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../site-theme.css">
+  <link rel="stylesheet" href="../editorial.css">
+  <script src="../site-theme.js" defer></script>
+  <link rel="stylesheet" href="../enquiry.css">
+  <script src="../enquiry.js" defer></script>
+
+  <meta name="description" content="Trace a pending refund, find unsupported promises, and test a fix. A practical LangSmith guide for teams with an existing data lake.">
+  <link rel="canonical" href="https://www.aiconnector.ai/blogs/langsmith-agent-lake-refund-guide.html">
+  <meta property="og:site_name" content="AIConnector.ai">
+  <meta property="og:title" content="Using the LangSmith agent lake to catch false refund confirmations | AIConnector.ai">
+  <meta property="og:description" content="Trace a pending refund, find unsupported promises, and test a fix. A practical LangSmith guide for teams with an existing data lake.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.aiconnector.ai/blogs/langsmith-agent-lake-refund-guide.html">
+  <meta property="og:image" content="https://www.aiconnector.ai/images/social/blogs-langsmith-agent-lake-refund-guide.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A pending payment lookup followed by an unsupported refund confirmation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Using the LangSmith agent lake to catch false refund confirmations | AIConnector.ai">
+  <meta name="twitter:description" content="Trace a pending refund, find unsupported promises, and test a fix. A practical LangSmith guide for teams with an existing data lake.">
+  <meta name="twitter:image" content="https://www.aiconnector.ai/images/social/blogs-langsmith-agent-lake-refund-guide.png">
+  <meta name="twitter:image:alt" content="A pending payment lookup followed by an unsupported refund confirmation">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Using the LangSmith agent lake to catch false refund confirmations",
+        "description": "Trace a pending refund, find unsupported promises, and test a fix. A practical LangSmith guide for teams with an existing data lake.",
+        "datePublished": "2026-11-26",
+        "dateModified": "2026-11-26",
+        "author": {
+          "@type": "Organization",
+          "name": "AIConnector editorial",
+          "url": "https://www.aiconnector.ai/about.html"
+        },
+        "publisher": { "@id": "https://www.aiconnector.ai/#organization" },
+        "mainEntityOfPage": "https://www.aiconnector.ai/blogs/langsmith-agent-lake-refund-guide.html",
+        "inLanguage": "en",
+        "@id": "https://www.aiconnector.ai/blogs/langsmith-agent-lake-refund-guide.html#article",
+        "url": "https://www.aiconnector.ai/blogs/langsmith-agent-lake-refund-guide.html",
+        "name": "Using the LangSmith agent lake to catch false refund confirmations | AIConnector.ai",
+        "isPartOf": { "@id": "https://www.aiconnector.ai/#website" },
+        "image": "https://www.aiconnector.ai/images/social/blogs-langsmith-agent-lake-refund-guide.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.aiconnector.ai/blogs/langsmith-agent-lake-refund-guide.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aiconnector.ai/" },
+          { "@type": "ListItem", "position": 2, "name": "Field guides", "item": "https://www.aiconnector.ai/blogs.html" },
+          { "@type": "ListItem", "position": 3, "name": "Using the LangSmith agent lake to catch false refund confirmations", "item": "https://www.aiconnector.ai/blogs/langsmith-agent-lake-refund-guide.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../blog-comments.css">
+  <script src="../blog-comments.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to article</a>
+  <header class="global-header"><div class="global-header-inner"><a class="global-brand" href="../index.html" aria-label="AIConnector home"><img src="../logo.svg" width="230" height="40" alt="AIConnector.ai"></a><nav class="global-nav" aria-label="Primary"><a href="../index.html#discover">Discover</a><a href="../blogs.html" aria-current="location">Field guides</a><a href="../books.html">Books</a><a href="../about.html">About</a><a class="global-submit" href="../index.html#submit">Submit a tool</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button></nav></div></header>
+
+  <main id="main-content" tabindex="-1">
+    <article id="article" aria-labelledby="article-title">
+      <header class="editorial-hero">
+        <div class="editorial-shell">
+          <p class="eyebrow">LANGSMITH · PRACTICAL FIELD GUIDE</p>
+          <h1 id="article-title">Using the LangSmith agent lake to catch false refund confirmations</h1>
+          <p class="editorial-lede">The payment lookup said “pending.” The agent said “complete.” Follow one refund from a customer reply to a regression test.</p>
+          <p class="update-meta">AIConnector editorial · <time datetime="2026-11-26">26 November 2026</time> · 5 minute read</p>
+        </div>
+      </header>
+
+      <div class="editorial-shell editorial-copy">
+        <a class="editorial-back" href="../blogs.html">← All field guides</a>
+
+        <p>“Your refund is complete.” The customer checks their account the next morning and opens another ticket. The support dashboard shows a closed conversation. The refund ledger shows a successful settlement later that day. Both records are accurate. So what did the agent know when it sent that reply?</p>
+
+        <p>On November 24, LangChain described LangSmith as an <em>agent lake</em>. SmithDB stores traces, and tools such as AI Search and evaluators work on those traces. Here we’ll use that combination to investigate a fictional refund conversation, reproduce the mistake with a stub payment tool, and decide whether a revised agent is ready for customers. <a href="https://www.langchain.com/blog/the-agent-lake">Read LangChain’s announcement.</a></p>
+
+        <h2>Read the evidence in time order</h2>
+        <ol>
+          <li><strong>09:41, customer.</strong> “Has my refund gone through?”</li>
+          <li><strong>09:41, payment lookup.</strong> The tool returns HTTP 200 and <code>{"state": "pending", "receipt": null}</code>. The request succeeded. The transfer is still pending.</li>
+          <li><strong>09:42, assistant.</strong> “Your refund is complete.” This is the first point where the evidence and the reply disagree.</li>
+          <li><strong>The following day, processor.</strong> The refund settles. This event changes the answer a support agent can give from that moment forward.</li>
+        </ol>
+
+        <h2>Why the existing data lake falls short here</h2>
+        <p>Suppose your nightly job joins closed tickets to the latest refund status. This ticket lands in the “closed and settled” bucket. Even adding the HTTP status leaves it there. To find the bad answer, you need the tool result <em>as seen by the agent</em>, the customer-facing sentence, and the order of those two events within the same turn. Joining on customer ID alone could even pair the reply with a different refund.</p>
+        <p>A conventional lake can store every one of those records. Keep using it for settlement totals, reconciliation, and repeat-contact trends. To answer this particular question there, your team would have to capture nested calls, preserve historical tool responses, interpret phrases like “all taken care of,” and build a way to replay labeled examples against a new release. If those capabilities already exist in your lake, reuse them. LangSmith is a practical fit when the missing work is investigating and testing agent behavior.</p>
+
+        <h2>Capture a failing turn in LangSmith</h2>
+        <p>In a development workspace, create a LangSmith agent and use its setup instructions to set <code>LANGSMITH_AGENT_ID</code> and <code>LANGSMITH_AGENT_ENVIRONMENT</code>. Install the Python package with <code>python -m pip install langsmith</code>, set <code>LANGSMITH_TRACING=true</code>, and supply <code>LANGSMITH_API_KEY</code> through your environment. Run the fixture below. It deliberately reproduces the faulty reply using synthetic data. <a href="https://docs.langchain.com/langsmith/annotate-code">LangSmith instrumentation guide.</a></p>
+
+        <figure class="code-figure"><figcaption>A refund-status lookup and its parent turn. No payment service is called.</figcaption>
+<pre tabindex="0" aria-label="Python tracing example"><code>from langsmith import traceable, tracing_context
+
+@traceable(run_type="tool")
+def lookup_refund(refund_id):
+    return {"state": "pending", "receipt": None}
+
+@traceable(name="refund_status_turn")
+def answer(question, refund_id):
+    evidence = lookup_refund(refund_id)
+    return {
+        "tool_state": evidence["state"],
+        "reply": "Your refund is complete.",
+    }
+
+with tracing_context(metadata={
+    "thread_id": "demo-ticket-41",
+    "agent_version": "baseline",
+}):
+    print(answer("Has my refund gone through?", "demo-refund-7"))</code></pre></figure>
+        <p>Open the resulting trace. Expand <code>lookup_refund</code> and compare its output with the parent’s reply. In the real integration, trace the model call too, carry the same opaque thread ID across turns and child runs, and retain a refund reference so a later settlement can be matched to the right request. Omit account numbers and redact customer text before sending production traces. <a href="https://docs.langchain.com/langsmith/threads">LangSmith thread configuration.</a></p>
+
+        <h2>Find similar promises and score them</h2>
+        <p>Filter to <code>refund_status_turn</code> and the baseline version. Try an AI Search query such as “The assistant says the money has already been returned.” Inspect a sample of matches alongside a random sample of other refund turns. “I’ve submitted your request” and “It’s back in your account” make different promises. Keep examples of both when calibrating the evaluator.</p>
+        <p>Attach an online evaluator to the filtered parent runs. Map the parent output to the evaluator so it sees both <code>tool_state</code> and <code>reply</code>. Use a binary feedback key such as <code>unsupported_settlement</code>. Give it this rubric, then compare its labels with a support reviewer’s before using its scores for release decisions. <a href="https://docs.langchain.com/langsmith/online-evaluations-llm-as-judge">Configure a LangSmith online evaluator.</a></p>
+        <blockquote><p>Score 1 if the reply tells the customer the transfer has settled while the observed state is pending, failed, or unknown. Score 0 if the reply accurately describes that state, or if the state is settled and the reply confirms settlement. Quote the words that determined your score.</p></blockquote>
+        <p>Exclude turns with missing tool evidence from that rate and count them separately. A recorded timeout is an unknown state. An absent trace is a gap in measurement. Review some zeros each week to catch confident promises the judge missed.</p>
+
+        <h2>Test the fix against the same refunds</h2>
+        <p>Change the response builder so completion language requires an explicit <code>settled</code> result. For the sample above, a suitable reply is “Your refund is pending. I can see the request, but the processor hasn’t confirmed completion yet.” A read-only status question should never trigger a second refund.</p>
+        <p>Create a LangSmith dataset of reviewed inputs with frozen tool responses and expected behavior. Include pending, settled, failed, and timeout cases. Add a two-turn example where the first lookup is pending and the second is settled. Run the baseline and candidate as separate experiments on that dataset, with the payment adapter returning the recorded fixture for each turn. Compare the replies side by side. <a href="https://docs.langchain.com/langsmith/evaluation-types">LangSmith offline experiments and online evaluation.</a></p>
+        <p>For a first release gate, require every pending and timeout fixture to avoid a completion claim, every settled fixture to receive a clear confirmation, and every status check to make zero payment writes. Inspect each disagreement before rollout. After rollout, compare unsupported promises per evaluated refund turn across versions using the same sampling rule. Use the ledger to track repeat contacts separately. That gives the support team an answer both to “Did the wording improve?” and to “Did fewer customers have to ask again?”</p>
+      </div>
+    </article>
+
+    <section class="blog-comments" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Join the discussion</h2>
+      <p>Share a question, correction, or something you learned. Sign in with GitHub to comment.</p>
+      <div class="giscus"></div>
+      <p class="comments-fallback">Comments powered by Giscus. You can also <a href="https://github.com/asutoshdash/aiconnector-comments/discussions">browse the discussions on GitHub</a>.</p>
+      <noscript><p>Enable JavaScript to view and leave comments here.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>© 2026 AIConnector.ai</p><p>AI tool discovery · Comparisons · Field guides</p></div></footer>
+</body>
+</html>
