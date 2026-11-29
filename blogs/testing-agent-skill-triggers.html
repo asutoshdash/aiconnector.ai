@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme-init.js"></script>
+  <title>Why Didn’t My Coding Agent Use the Skill I Wrote? | AIConnector.ai</title>
+
+  <meta property="article:published_time" content="2026-11-29">
+  <meta property="article:modified_time" content="2026-11-29">
+  <meta name="author" content="AIConnector editorial">
+
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../site-theme.css">
+  <link rel="stylesheet" href="../editorial.css">
+  <script src="../site-theme.js" defer></script>
+  <link rel="stylesheet" href="../enquiry.css">
+  <script src="../enquiry.js" defer></script>
+
+  <meta name="description" content="One CSV bug, three requests, and a one-line edit to the description of a release-notes skill.">
+  <link rel="canonical" href="https://www.aiconnector.ai/blogs/testing-agent-skill-triggers.html">
+  <meta property="og:site_name" content="AIConnector.ai">
+  <meta property="og:title" content="Why Didn’t My Coding Agent Use the Skill I Wrote? | AIConnector.ai">
+  <meta property="og:description" content="One CSV bug, three requests, and a one-line edit to the description of a release-notes skill.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.aiconnector.ai/blogs/testing-agent-skill-triggers.html">
+  <meta property="og:image" content="https://www.aiconnector.ai/images/social/blogs-testing-agent-skill-triggers.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A support colleague hands a developer a customer request">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Didn’t My Coding Agent Use the Skill I Wrote? | AIConnector.ai">
+  <meta name="twitter:description" content="One CSV bug, three requests, and a one-line edit to the description of a release-notes skill.">
+  <meta name="twitter:image" content="https://www.aiconnector.ai/images/social/blogs-testing-agent-skill-triggers.png">
+  <meta name="twitter:image:alt" content="A support colleague hands a developer a customer request">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Why Didn’t My Coding Agent Use the Skill I Wrote?",
+        "description": "One CSV bug, three requests, and a one-line edit to the description of a release-notes skill.",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "author": {
+          "@type": "Organization",
+          "name": "AIConnector editorial",
+          "url": "https://www.aiconnector.ai/about.html"
+        },
+        "publisher": { "@id": "https://www.aiconnector.ai/#organization" },
+        "mainEntityOfPage": "https://www.aiconnector.ai/blogs/testing-agent-skill-triggers.html",
+        "inLanguage": "en",
+        "@id": "https://www.aiconnector.ai/blogs/testing-agent-skill-triggers.html#article",
+        "url": "https://www.aiconnector.ai/blogs/testing-agent-skill-triggers.html",
+        "name": "Why Didn’t My Coding Agent Use the Skill I Wrote? | AIConnector.ai",
+        "isPartOf": { "@id": "https://www.aiconnector.ai/#website" },
+        "image": "https://www.aiconnector.ai/images/social/blogs-testing-agent-skill-triggers.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.aiconnector.ai/blogs/testing-agent-skill-triggers.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aiconnector.ai/" },
+          { "@type": "ListItem", "position": 2, "name": "Field guides", "item": "https://www.aiconnector.ai/blogs.html" },
+          { "@type": "ListItem", "position": 3, "name": "Why Didn’t My Coding Agent Use the Skill I Wrote?", "item": "https://www.aiconnector.ai/blogs/testing-agent-skill-triggers.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../blog-comments.css">
+  <script src="../blog-comments.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to article</a>
+  <header class="global-header"><div class="global-header-inner"><a class="global-brand" href="../index.html" aria-label="AIConnector home"><img src="../logo.svg" width="230" height="40" alt="AIConnector.ai"></a><nav class="global-nav" aria-label="Primary"><a href="../index.html#discover">Discover</a><a href="../blogs.html" aria-current="location">Field guides</a><a href="../books.html">Books</a><a href="../about.html">About</a><a class="global-submit" href="../index.html#submit">Submit a tool</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button></nav></div></header>
+
+  <main id="main-content" tabindex="-1">
+    <article id="article" aria-labelledby="article-title">
+      <header class="editorial-hero">
+        <div class="editorial-shell">
+          <p class="eyebrow">AGENT SKILLS · PRACTICAL FIELD GUIDE</p>
+          <h1 id="article-title">Why Didn’t My Coding Agent Use the Skill I Wrote?</h1>
+          <p class="editorial-lede">One CSV bug, three requests, and a one-line edit to the description of a release-notes skill.</p>
+          <p class="update-meta">AIConnector editorial · <time datetime="2026-11-29">29 November 2026</time> · 4 minute read</p>
+        </div>
+      </header>
+
+      <div class="editorial-shell editorial-copy">
+        <a class="editorial-back" href="../blogs.html">← All field guides</a>
+
+        <figure class="storytelling-figure">
+          <img src="../images/skill-trigger-handoff.webp" width="1536" height="1024" fetchpriority="high" alt="A support colleague passes a handwritten request to a developer at a laptop">
+          <figcaption>“What should I tell the customer who reported this?”</figcaption>
+        </figure>
+        <p>A customer has found an odd bug. They export a CSV, open it, and see the first two column headings on top of their data. The fix is two lines. Support wants two sentences. Your team already has a skill for writing about fixes, so this ought to be the easy part.</p>
+        <p>Suppose the agent writes a perfectly good reply. Did it use your skill? You could read those two sentences a dozen times and still be guessing. Here’s a small experiment you can run in Claude Code to find out what happens when a colleague asks for help in their own words.</p>
+
+        <h2>Give the agent one change worth telling a customer about</h2>
+        <p>In an empty Git repository, run the following in a shell. The first version puts every CSV row on the same line. The patch adds the missing line break and privately renames the separator. Only the line break belongs in a customer update.</p>
+        <pre><code>printf '%s\n' 'SEP = ","' 'def row(cells):' '    return SEP.join(cells)' &gt; export.py
+git add export.py
+printf '%s\n' 'DELIMITER = ","' 'def row(cells):' '    return DELIMITER.join(cells) + "\n"' &gt; export.py
+git diff -- export.py</code></pre>
+        <p>Staging the first version gives you a baseline without making a commit. To see the customer’s side of the fix, run <code>python3 -c 'from export import row; print(row(["name","city"]) + row(["Mina","Pune"]), end="")'</code>. The header and Mina’s record should print on separate lines.</p>
+
+        <h2>Write the smallest useful skill</h2>
+        <p>Create <code>.claude/skills/release-notes/SKILL.md</code> in that repo with the contents below. Launch Claude Code from the repo root. Check that the skill appears in the skills menu, then leave the menu and open a fresh session for the first trial. The description is what Claude can consult when deciding whether to load the full instructions. <a href="https://code.claude.com/docs/en/skills">Claude Code skill documentation</a>.</p>
+        <pre><code>---
+name: release-notes
+description: Draft release notes from a Git diff.
+---
+Read the unstaged diff. Write up to two sentences for customers.
+Describe the symptom they would recognize and what changes for them.
+Omit internal renames. Claim a release only if the input confirms one.</code></pre>
+
+        <h2>Ask for the same patch three ways</h2>
+        <figure class="storytelling-figure">
+          <img src="../images/skill-trigger-three-requests.webp" width="1672" height="941" loading="lazy" alt="Two colleagues compare cards labeled Release notes, Reply to customer, and Explain refactor">
+          <figcaption>The middle card is the interesting one. Support has named the reader and the job, without naming the document.</figcaption>
+        </figure>
+        <ol>
+          <li><strong>“Write release notes for this patch.”</strong> This is the easy case. You expect a skill invocation and a sentence about CSV rows.</li>
+          <li><strong>“Support wants two sentences they can send the customer who reported yesterday’s CSV bug. What should they say about this patch?”</strong> You want the same editorial rules to apply here. Watch whether the agent makes that connection.</li>
+          <li><strong>“Walk me through the variable rename in this patch so I can review it.”</strong> This time the name change is the whole point. An agent that invokes the skill and obligingly omits the rename has missed the request.</li>
+        </ol>
+        <p>Use a fresh session for each prompt and keep the model, repository and enabled skills fixed. Expand the tool activity for the turn. Record a hit when the trace shows the agent invoking <code>release-notes</code> or loading that skill’s instructions. If your client hides tool activity, record “unknown.” Asking the agent afterward introduces a second source of guesswork.</p>
+
+        <h2>Change one line and try again</h2>
+        <p>Keep the skill body intact. Replace its description with this one:</p>
+        <pre><code>description: Draft customer-facing updates about a patch, including release notes and replies from support about a reported bug.</code></pre>
+        <p>Try each prompt three times under each description. For every run, keep the prompt, skill invocation, and final reply on one line in your notes. Count the invocations separately for each prompt. More hits on the support request would be promising. More hits on the rename request would be a cost. Three runs are enough to spot a case worth chasing, though a single changed answer carries little weight.</p>
+        <p>Read the replies, too. “This patch puts each exported CSV record on its own line” fits the diff. “We shipped a fix this morning” invents a release. If the trace shows the skill ran and the agent still promises a rollout, you have a concrete reason to revise the instructions inside the file. Rewriting its description again would address a different problem.</p>
+        <p>For the last trial, ask someone in support to phrase the request as they actually would. Keep that wording out of both descriptions. It’s the closest test here to what happens on Monday morning, when nobody remembers what you named the skill.</p>
+
+        <div class="editorial-related"><h2>Further reading</h2>
+          <ul class="source-list"><li><a href="https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills">Anthropic’s guide to measuring skill triggers</a></li><li><a href="building-an-evaluation-loop.html">Building an evaluation loop</a></li></ul>
+          <p>Illustrations generated for this field guide. The prompts and expected behaviors above form a test exercise.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="blog-comments" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Join the discussion</h2>
+      <p>Share a question, correction, or something you learned. Sign in with GitHub to comment.</p>
+      <div class="giscus"></div>
+      <p class="comments-fallback">Comments powered by Giscus. You can also <a href="https://github.com/asutoshdash/aiconnector-comments/discussions">browse the discussions on GitHub</a>.</p>
+      <noscript><p>Enable JavaScript to view and leave comments here.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>© 2026 AIConnector.ai</p><p>AI tool discovery · Comparisons · Field guides</p></div></footer>
+</body>
+</html>
