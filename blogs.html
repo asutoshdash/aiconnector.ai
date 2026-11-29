@@ -69,6 +69,7 @@
   ]
 }
 </script>
+  <script src="guide-filters.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -90,79 +91,85 @@
         <p>Evidence-led comparisons and explainers for decisions that look simple on the surface but have materially different architecture, cost, and control implications.</p>
       </div>
 
+      <fieldset class="guide-filter" hidden>
+        <legend>Filter by topic</legend>
+        <p>Select topics to find guides tagged with all of them.</p>
+        <div class="guide-options"></div>
+        <div class="guide-results"><span role="status"></span><button type="button" hidden>Clear filters</button></div>
+      </fieldset>
       <div class="writing-grid featured-writing-grid">
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/testing-agent-skill-triggers.html" aria-labelledby="guide-title-skill-triggers">
           <img src="images/skill-trigger-handoff.webp" width="1536" height="1024" alt="A support colleague hands a developer a customer request">
-          <div class="article-card-copy"><p class="micro-label">Agent skills · Evaluation</p><h3 id="guide-title-skill-triggers">Why Didn’t My Coding Agent Use the Skill I Wrote?</h3><p>One CSV bug, three requests, and a one-line edit to the description of a release-notes skill.</p><span class="article-link">Read the field guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">Agent skills · Evaluation</p><h3 id="guide-title-skill-triggers">Why Didn’t My Coding Agent Use the Skill I Wrote?</h3><div class="guide-tags"><span data-topic="coding-agents">Coding agents</span><span data-topic="agent-skills">Agent skills</span><span data-topic="evaluation">Evaluation</span></div><p>One CSV bug, three requests, and a one-line edit to the description of a release-notes skill.</p><span class="article-link">Read the field guide <span aria-hidden="true">→</span></span></div>
         </a></article>
 
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/langsmith-agent-lake-refund-guide.html" aria-labelledby="guide-title-agent-lake">
           <img src="/images/social/blogs-langsmith-agent-lake-refund-guide.png" width="1200" height="630" alt="Refund trace showing a pending lookup followed by a completion claim" style="height: auto; aspect-ratio: 1200 / 630">
-          <div class="article-card-copy"><p class="micro-label">LangSmith · Agent evaluation</p><h3 id="guide-title-agent-lake">Using the LangSmith agent lake to catch false refund confirmations</h3><p>Follow a pending refund from a misleading customer reply to a regression test, and see where a conventional data lake falls short.</p><span class="article-link">Read the refund guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">LangSmith · Agent evaluation</p><h3 id="guide-title-agent-lake">Using the LangSmith agent lake to catch false refund confirmations</h3><div class="guide-tags"><span data-topic="evaluation">Evaluation</span><span data-topic="reliability">Reliability</span></div><p>Follow a pending refund from a misleading customer reply to a regression test, and see where a conventional data lake falls short.</p><span class="article-link">Read the refund guide <span aria-hidden="true">→</span></span></div>
         </a></article>
 
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/how-coding-agents-wait-for-pr-review-without-polling.html" aria-labelledby="guide-title-pr-review-events">
           <img src="images/coding-agents-pr-review-human.webp" width="1672" height="941" alt="Two software engineers discuss a pull request together at a laptop" loading="lazy">
-          <div class="article-card-copy"><p class="micro-label">Agent continuation · Practical field guide</p><h3 id="guide-title-pr-review-events">How coding agents wait for PR review without polling</h3><p>Use GitHub Event Streams to wake an agent, then reconcile the current commit, review state, checks, and authority before it acts.</p><span class="article-link">Read the event-driven review guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">Agent continuation · Practical field guide</p><h3 id="guide-title-pr-review-events">How coding agents wait for PR review without polling</h3><div class="guide-tags"><span data-topic="coding-agents">Coding agents</span><span data-topic="developer-workflows">Developer workflows</span><span data-topic="agent-continuation">Agent continuation</span></div><p>Use GitHub Event Streams to wake an agent, then reconcile the current commit, review state, checks, and authority before it acts.</p><span class="article-link">Read the event-driven review guide <span aria-hidden="true">→</span></span></div>
         </a></article>
 
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/microsoft-365-outage-failover-failure-multiplier.html" aria-labelledby="guide-title-m365-recovery">
           <img src="images/microsoft-365-failover-recovery.png" width="1672" height="941" alt="Conceptual failover traffic converging on an overloaded gateway beside a staged recovery path" loading="lazy">
-          <div class="article-card-copy"><p class="micro-label">Dependency recovery · Practical field guide</p><h3 id="guide-title-m365-recovery">Microsoft 365’s November outage: when failover becomes a failure multiplier</h3><p>Turn Microsoft’s preliminary root-cause report into a recovery test for failover capacity, controlled traffic ramps, and bounded agent backlogs.</p><span class="article-link">Read the recovery guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">Dependency recovery · Practical field guide</p><h3 id="guide-title-m365-recovery">Microsoft 365’s November outage: when failover becomes a failure multiplier</h3><div class="guide-tags"><span data-topic="reliability">Reliability</span></div><p>Turn Microsoft’s preliminary root-cause report into a recovery test for failover capacity, controlled traffic ramps, and bounded agent backlogs.</p><span class="article-link">Read the recovery guide <span aria-hidden="true">→</span></span></div>
         </a></article>
 
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/trusting-ai-agent-tool-calls.html" aria-labelledby="guide-title-tool-trust">
           <img src="images/agent-tool-trust-human.png" width="1672" height="940" alt="A contract operations professional checks an AI agent action before approving it" loading="lazy">
-          <div class="article-card-copy"><p class="micro-label">Agent reliability · Practical field guide</p><h3 id="guide-title-tool-trust">Your AI agent can call tools. But can you trust it?</h3><p>Follow one enterprise request through timeouts, retries, idempotency, MCP, permissions, and prompt-injection defences.</p><span class="article-link">Read the tool-call guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">Agent reliability · Practical field guide</p><h3 id="guide-title-tool-trust">Your AI agent can call tools. But can you trust it?</h3><div class="guide-tags"><span data-topic="tool-integration">Tool integration</span><span data-topic="reliability">Reliability</span></div><p>Follow one enterprise request through timeouts, retries, idempotency, MCP, permissions, and prompt-injection defences.</p><span class="article-link">Read the tool-call guide <span aria-hidden="true">→</span></span></div>
         </a></article>
 
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/outlook-outage-agent-resilience.html" aria-labelledby="guide-title-outlook">
           <div class="article-cover continuation-cover" role="img" aria-label="An AI agent, a disrupted mailbox connection, and a safe degraded path"><span class="cover-label">New field guide · 13 November 2026</span><strong>When Outlook<br>goes down.</strong><div class="clock-patterns" aria-hidden="true"><span>Retry</span><span>Break</span><span>Reconcile</span></div></div>
-          <div class="article-card-copy"><p class="micro-label">Dependency resilience · Practical field guide</p><h3 id="guide-title-outlook">When Outlook goes down, your AI agent loses its tools</h3><p>Build agents that distinguish unavailable data from empty results, stop retrying safely, and handle uncertain writes honestly.</p><span class="article-link">Read the resilience guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">Dependency resilience · Practical field guide</p><h3 id="guide-title-outlook">When Outlook goes down, your AI agent loses its tools</h3><div class="guide-tags"><span data-topic="tool-integration">Tool integration</span><span data-topic="reliability">Reliability</span></div><p>Build agents that distinguish unavailable data from empty results, stop retrying safely, and handle uncertain writes honestly.</p><span class="article-link">Read the resilience guide <span aria-hidden="true">→</span></span></div>
         </a></article>
 
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/model-harness-and-agent.html" aria-labelledby="guide-title-layers">
           <div class="article-cover memory-cover"><img src="images/model-harness-agent-dinner-comic.png" width="1672" height="941" alt="Dinner comic: one engineer calls Cursor an agent; the other calls it an agent harness" loading="lazy"></div>
-          <div class="article-card-copy"><p class="micro-label">AI foundations · Agent architecture</p><h3 id="guide-title-layers">Model, harness, agent: what are we actually talking about?</h3><p>A dinner-table debate about Cursor reveals why these terms describe different layers of the same system.</p><span class="article-link">Understand the three layers <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">AI foundations · Agent architecture</p><h3 id="guide-title-layers">Model, harness, agent: what are we actually talking about?</h3><div class="guide-tags"><span data-topic="agent-architecture">Agent architecture</span><span data-topic="ai-foundations">AI foundations</span></div><p>A dinner-table debate about Cursor reveals why these terms describe different layers of the same system.</p><span class="article-link">Understand the three layers <span aria-hidden="true">→</span></span></div>
         </a></article>
 
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/agent-memory-and-dreaming.html" aria-labelledby="guide-title-memory">
           <div class="article-cover memory-cover"><img src="images/agent-memory-hero.png" width="1672" height="941" alt="Scattered experience becoming organized agent memory" loading="lazy"></div>
-          <div class="article-card-copy"><p class="micro-label">Agent architecture · Memory systems</p><h3 id="guide-title-memory">Agent memory: what survives the next session?</h3><p>Understand memory and dreaming, then follow a lesson through verification, storage, retrieval, and evaluation.</p><span class="article-link">Read the memory guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">Agent architecture · Memory systems</p><h3 id="guide-title-memory">Agent memory: what survives the next session?</h3><div class="guide-tags"><span data-topic="agent-architecture">Agent architecture</span><span data-topic="memory-and-retrieval">Memory and retrieval</span></div><p>Understand memory and dreaming, then follow a lesson through verification, storage, retrieval, and evaluation.</p><span class="article-link">Read the memory guide <span aria-hidden="true">→</span></span></div>
         </a></article>
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/alloydb-express-postgres-for-agents.html" aria-labelledby="guide-title-alloydb">
           <div class="article-cover continuation-cover" role="img" aria-label="From application idea to a working prototype with Postgres"><span class="cover-label">New field guide · 6 November 2026</span><strong>App idea.<br>Working prototype.</strong><div class="clock-patterns" aria-hidden="true"><span>Build</span><span>Test</span><span>Verify</span></div></div>
-          <div class="article-card-copy"><p class="micro-label">AlloyDB Express · Application prototyping</p><h3 id="guide-title-alloydb">AlloyDB Express: Postgres in ~2 seconds for developers and agents</h3><p>Building prototypes? Explore fast Postgres provisioning and scale-to-zero compute, with a practical walkthrough for developers and agents.</p><span class="article-link">Read the deep dive <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">AlloyDB Express · Application prototyping</p><h3 id="guide-title-alloydb">AlloyDB Express: Postgres in ~2 seconds for developers and agents</h3><div class="guide-tags"><span data-topic="developer-workflows">Developer workflows</span><span data-topic="data-systems">Data systems</span></div><p>Building prototypes? Explore fast Postgres provisioning and scale-to-zero compute, with a practical walkthrough for developers and agents.</p><span class="article-link">Read the deep dive <span aria-hidden="true">→</span></span></div>
         </a></article>
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/mcp-apps-analytics-in-chat.html" aria-labelledby="guide-title-mcp-apps">
           <div class="article-cover continuation-cover" role="img" aria-label="Interactive analytics delivered inside an agent conversation">
             <span class="cover-label">New field guide · 5 November 2026</span><strong>Analytics.<br>Inside chat.</strong>
             <div class="clock-patterns" aria-hidden="true"><span>Explore</span><span>Filter</span><span>Explain</span></div>
           </div>
-          <div class="article-card-copy"><p class="micro-label">MCP Apps · Analytics architecture</p><h3 id="guide-title-mcp-apps">MCP Apps: bring analytics into the conversation</h3><p>Deliver focused analytics widgets in an agent’s chat. Understand the benefits, architecture, and when a full dashboard still makes sense.</p><span class="article-link">Read the field guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">MCP Apps · Analytics architecture</p><h3 id="guide-title-mcp-apps">MCP Apps: bring analytics into the conversation</h3><div class="guide-tags"><span data-topic="tool-integration">Tool integration</span><span data-topic="data-systems">Data systems</span></div><p>Deliver focused analytics widgets in an agent’s chat. Understand the benefits, architecture, and when a full dashboard still makes sense.</p><span class="article-link">Read the field guide <span aria-hidden="true">→</span></span></div>
         </a></article>
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/building-a-provider-independent-agent.html" aria-labelledby="guide-title-1">
           <div class="article-cover continuation-cover" role="img" aria-label="A portable agent keeps its state, tools, and permissions while changing models">
             <span class="cover-label">New field guide · 3 November 2026</span><strong>Your agent.<br>Your architecture.</strong>
             <div class="clock-patterns" aria-hidden="true"><span>State</span><span>Tools</span><span>Model choice</span></div>
           </div>
-          <div class="article-card-copy"><p class="micro-label">Agent architecture · Implementation guide</p><h3 id="guide-title-1">Beyond Dots and Duet: build your own portable agent</h3><p>Own task state, memory, tools, and approvals. Explore a durable architecture and the tests that prove you can change model providers.</p><span class="article-link">Read the architecture guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">Agent architecture · Implementation guide</p><h3 id="guide-title-1">Beyond Dots and Duet: build your own portable agent</h3><div class="guide-tags"><span data-topic="agent-architecture">Agent architecture</span><span data-topic="reliability">Reliability</span></div><p>Own task state, memory, tools, and approvals. Explore a durable architecture and the tests that prove you can change model providers.</p><span class="article-link">Read the architecture guide <span aria-hidden="true">→</span></span></div>
         </a></article>
-<article class="article-card article-card-featured"><a class="article-card-target" href="blogs/why-companies-are-rethinking-git.html" aria-labelledby="guide-title-2"><div class="article-cover continuation-cover" role="img" aria-label="Three areas of source control: client, server, and workflow"><span class="cover-label">Engineering landscape · 3 November 2026</span><strong>Rethinking Git.</strong><div class="clock-patterns" aria-hidden="true"><span>Client</span><span>Server</span><span>Workflow</span></div></div><div class="article-card-copy"><p class="micro-label">Source control · AI infrastructure</p><h3 id="guide-title-2">Why companies are rethinking Git</h3><p>Cursor’s Origin and Continuity, Scion, GitLab, and OpenAI’s reported project: compare confirmed systems, developing projects, and historical precedents.</p><span class="article-link">Read the source-control guide <span aria-hidden="true">→</span></span></div></a></article>
+<article class="article-card article-card-featured"><a class="article-card-target" href="blogs/why-companies-are-rethinking-git.html" aria-labelledby="guide-title-2"><div class="article-cover continuation-cover" role="img" aria-label="Three areas of source control: client, server, and workflow"><span class="cover-label">Engineering landscape · 3 November 2026</span><strong>Rethinking Git.</strong><div class="clock-patterns" aria-hidden="true"><span>Client</span><span>Server</span><span>Workflow</span></div></div><div class="article-card-copy"><p class="micro-label">Source control · AI infrastructure</p><h3 id="guide-title-2">Why companies are rethinking Git</h3><div class="guide-tags"><span data-topic="developer-workflows">Developer workflows</span></div><p>Cursor’s Origin and Continuity, Scion, GitLab, and OpenAI’s reported project: compare confirmed systems, developing projects, and historical precedents.</p><span class="article-link">Read the source-control guide <span aria-hidden="true">→</span></span></div></a></article>
 
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/when-to-use-subagents.html" aria-labelledby="guide-title-3">
           <div class="article-cover continuation-cover" role="img" aria-label="Agent architecture choices: one loop, skills, or delegated work">
             <span class="cover-label">New field guide · 2 November 2026</span><strong>When to delegate.</strong>
             <div class="clock-patterns" aria-hidden="true"><span>Context</span><span>Boundaries</span><span>Evidence</span></div>
           </div>
-          <div class="article-card-copy"><p class="micro-label">Agent architecture · Decision guide</p><h3 id="guide-title-3">When does your agent actually need subagents?</h3><p>Choose a shared loop, skills, or delegated work using concrete examples, a decision table, and a repeatable evaluation plan.</p><span class="article-link">Read the decision guide <span aria-hidden="true">→</span></span></div>
+          <div class="article-card-copy"><p class="micro-label">Agent architecture · Decision guide</p><h3 id="guide-title-3">When does your agent actually need subagents?</h3><div class="guide-tags"><span data-topic="agent-architecture">Agent architecture</span><span data-topic="agent-skills">Agent skills</span><span data-topic="evaluation">Evaluation</span></div><p>Choose a shared loop, skills, or delegated work using concrete examples, a decision table, and a repeatable evaluation plan.</p><span class="article-link">Read the decision guide <span aria-hidden="true">→</span></span></div>
         </a></article>
 
         <article class="article-card article-card-featured"><a class="article-card-target" href="blogs/how-agent-turns-work.html" aria-labelledby="guide-title-4">
           <img src="images/agent-turn-context.svg" alt="Diagram showing how a turn moves through an agent harness" width="1200" height="675">
           <div class="article-card-copy">
             <p class="micro-label">Agent architecture · Context engineering</p>
-            <h3 id="guide-title-4">How a turn works in an agent harness</h3>
+            <h3 id="guide-title-4">How a turn works in an agent harness</h3><div class="guide-tags"><span data-topic="agent-architecture">Agent architecture</span><span data-topic="tool-integration">Tool integration</span></div>
             <p>Why model calls are stateless, why context and token usage grow, how tools create request loops, and what compaction changes.</p>
             <span class="article-link">Read the explainer <span aria-hidden="true">→</span></span>
           </div>
@@ -178,7 +185,7 @@
           </div>
           <div class="article-card-copy">
             <p class="micro-label">Knowledge systems · Architecture landscape</p>
-            <h3 id="guide-title-5">GraphRAG feature and pricing matrix</h3>
+            <h3 id="guide-title-5">GraphRAG feature and pricing matrix</h3><div class="guide-tags"><span data-topic="memory-and-retrieval">Memory and retrieval</span><span data-topic="data-systems">Data systems</span></div>
             <p>A practical comparison of eight open-source graph-knowledge approaches, production reference architectures, deployment trade-offs, and the real cost model behind them.</p>
             <span class="article-link">Explore Project Atlas <span aria-hidden="true">→</span></span>
           </div>
@@ -194,12 +201,27 @@
           </div>
           <div class="article-card-copy">
             <p class="micro-label">Agentic engineering · Control models</p>
-            <h3 id="guide-title-6">Autopilot, Loop, and Goal</h3>
+            <h3 id="guide-title-6">Autopilot, Loop, and Goal</h3><div class="guide-tags"><span data-topic="agent-continuation">Agent continuation</span><span data-topic="coding-agents">Coding agents</span></div>
             <p>A vendor-neutral field guide to three continuation mechanisms—what makes each agent continue, what makes it stop, and how to choose by the required stopping rule.</p>
             <span class="article-link">Open the field guide <span aria-hidden="true">→</span></span>
           </div>
         </a></article>
       </div>
+
+      <section aria-labelledby="continuation-title">
+        <div class="writing-section-heading writing-section-heading-secondary"><h2 id="continuation-title">Agent continuation in practice</h2></div>
+        <div class="writing-grid continuation-guides">
+          <article class="article-card"><a class="article-card-target" href="writing/agent-continuation/github-autopilot.html" aria-labelledby="guide-title-github-autopilot">
+            <div class="article-card-copy"><h3 id="guide-title-github-autopilot">GitHub Copilot CLI Autopilot</h3><div class="guide-tags"><span data-topic="agent-continuation">Agent continuation</span><span data-topic="coding-agents">Coding agents</span></div><p>Follow the decisions that let Copilot continue a task and the permissions that can stop it.</p></div>
+          </a></article>
+          <article class="article-card"><a class="article-card-target" href="writing/agent-continuation/claude-loop.html" aria-labelledby="guide-title-claude-loop">
+            <div class="article-card-copy"><h3 id="guide-title-claude-loop">Claude Code Loop</h3><div class="guide-tags"><span data-topic="agent-continuation">Agent continuation</span><span data-topic="coding-agents">Coding agents</span><span data-topic="workflow-automation">Workflow automation</span></div><p>Use a scheduled prompt when work needs another look at a regular interval.</p></div>
+          </a></article>
+          <article class="article-card"><a class="article-card-target" href="writing/agent-continuation/codex-goal.html" aria-labelledby="guide-title-codex-goal">
+            <div class="article-card-copy"><h3 id="guide-title-codex-goal">Codex Goal</h3><div class="guide-tags"><span data-topic="agent-continuation">Agent continuation</span><span data-topic="coding-agents">Coding agents</span></div><p>Give a long-running task an objective and a stopping condition you can verify.</p></div>
+          </a></article>
+        </div>
+      </section>
 
       <section aria-labelledby="explorations-title">
         <div class="writing-section-heading writing-section-heading-secondary">
@@ -216,7 +238,7 @@
             </div>
             <div class="article-card-copy">
               <p class="micro-label">AI research · Model evaluation</p>
-              <h3 id="guide-title-7">What are Jev, AUROC, and RLCD?</h3>
+              <h3 id="guide-title-7">What are Jev, AUROC, and RLCD?</h3><div class="guide-tags"><span data-topic="evaluation">Evaluation</span><span data-topic="ai-foundations">AI foundations</span></div>
               <p>A beginner-friendly guide to how Jev checks AI responses, how AUROC measures its ranking, and what is publicly known about RLCD.</p>
               <span class="article-link">Read the explainer <span aria-hidden="true">→</span></span>
             </div>
@@ -230,7 +252,7 @@
             </div>
             <div class="article-card-copy">
               <p class="micro-label">AI agents · Evaluation and quality</p>
-              <h3 id="guide-title-8">Build an evaluation loop for your AI agent</h3>
+              <h3 id="guide-title-8">Build an evaluation loop for your AI agent</h3><div class="guide-tags"><span data-topic="evaluation">Evaluation</span><span data-topic="reliability">Reliability</span></div>
               <p>A practical guide to test cases, grading rubrics, skill improvement, bias checks, and enterprise monitoring—with a customer support example.</p>
               <span class="article-link">Read the field guide <span aria-hidden="true">→</span></span>
             </div>
@@ -240,7 +262,7 @@
             <img src="images/process-optimization.png" alt="Abstract process optimization workflow" width="960" height="540">
             <div class="article-card-copy">
               <p class="micro-label">Applied AI · Enterprise operations</p>
-              <h3 id="guide-title-9">AI-powered process optimization</h3>
+              <h3 id="guide-title-9">AI-powered process optimization</h3><div class="guide-tags"><span data-topic="workflow-automation">Workflow automation</span></div>
               <p>An exploration of how intelligent systems can identify bottlenecks, improve decisions, and make operational workflows more adaptive.</p>
               <span class="article-link">Read article <span aria-hidden="true">→</span></span>
             </div>
@@ -250,7 +272,7 @@
             <img src="images/torque-clustering-hero.png" alt="Abstract visualization of clustered data" width="960" height="540">
             <div class="article-card-copy">
               <p class="micro-label">Machine learning · Exploration</p>
-              <h3 id="guide-title-10">Understanding torque clustering in AI</h3>
+              <h3 id="guide-title-10">Understanding torque clustering in AI</h3><div class="guide-tags"><span data-topic="ai-foundations">AI foundations</span><span data-topic="data-systems">Data systems</span></div>
               <p>A technical introduction to a physics-inspired approach to identifying structure in complex, multidimensional data.</p>
               <span class="article-link">Read article <span aria-hidden="true">→</span></span>
             </div>

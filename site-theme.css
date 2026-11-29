@@ -75,3 +75,20 @@ body.reading-page .prose pre code{color:var(--ink)}
   .guide-nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .guide-nav ul { gap: 4px 16px; }
 }
+
+/* Field guide topics */
+.guide-filter { margin: 0 0 2rem; padding: 1rem; min-width: 0; border: 1px solid var(--line); border-radius: .75rem; }
+.guide-filter legend { padding-inline: .35rem; font-weight: 700; }
+.guide-filter p { margin: 0 0 .75rem; color: var(--muted); }
+.guide-options, .guide-tags, .guide-topic-links, .guide-results { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.guide-options label, .guide-tags span, .guide-topic-links a { padding: .23rem .65rem; border: 1px solid var(--line); border-radius: 1rem; font-size: .875rem; }
+.guide-options label { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; cursor: pointer; }
+.guide-options input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+.guide-options label:has(:checked) { border-color: var(--accent); background: var(--tint); }
+.guide-results { margin-top: .75rem; gap: 1rem; }
+.guide-results button { color: var(--accent); background: transparent; border: 0; text-decoration: underline; font: inherit; cursor: pointer; }
+.guide-tags { margin-bottom: .85rem; gap: .3rem; }
+.guide-tags span { color: var(--ink); background: var(--panel); font-size: .75rem; }
+.guide-topic-links { max-width: 70rem; margin: 2rem auto; padding-inline: 1rem; }
+.guide-topic-links a { color: var(--accent); text-decoration: underline; }
+.continuation-guides .article-card { min-height: auto; }
