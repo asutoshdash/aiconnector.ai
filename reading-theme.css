@@ -108,3 +108,5 @@ body.reading-page .prose pre { font-size: .875rem; }
   body.reading-page.gradient-bg .prose .grid { grid-template-columns: minmax(0, 1fr); }
   body.reading-page .jev-hero { padding-inline: 0; }
 }
+
+main img { max-width: 100%; height: auto; }

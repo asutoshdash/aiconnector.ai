@@ -13,5 +13,6 @@
 .blog-comments p { margin: 0 0 1.5rem; color: var(--muted); font-size: 1rem; line-height: 1.65; }
 .blog-comments a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .blog-comments .giscus { min-height: 150px; }
+.blog-comments .giscus iframe { box-sizing: border-box; max-width: 100%; }
 .blog-comments .comments-fallback { margin: 1rem 0 0; font-size: .875rem; }
 @media print { .blog-comments { display: none; } }

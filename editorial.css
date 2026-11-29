@@ -42,7 +42,9 @@
 .system-path b { color: var(--accent); }
 .code-figure { margin-block: 1.5rem; }
 .code-figure figcaption { margin-block-end: .5rem; color: var(--muted); font-size: .85rem; }
-.code-figure pre { overflow-x: auto; margin: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: .95rem; line-height: 1.6; }
+.code-figure pre, .editorial-copy > pre { overflow-x: auto; margin: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: .95rem; line-height: 1.6; }
+.editorial-copy > pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.editorial-copy :not(pre) > code { overflow-wrap: anywhere; }
 .code-figure pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .registry-fields { display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: center; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .editorial-copy blockquote { margin: 1.5rem 0; padding: 1rem 1.3rem; border-inline-start: 3px solid var(--accent); background: var(--tint); }
