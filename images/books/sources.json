@@ -46,5 +46,21 @@
     "image_url": "https://images.manning.com/360/480/resize/book/0/554d3c2-99e0-4445-8966-3fc874fe7d75/Raschka-HI.png",
     "retrieved": "2026-11-02",
     "note": "Official cover thumbnail; artwork belongs to the respective rights holders."
+  },
+  {
+    "book": "ai-powered-search",
+    "file": "ai-powered-search.jpg",
+    "publisher_page": "https://www.manning.com/books/ai-powered-search",
+    "image_url": "https://images.manning.com/360/480/resize/book/2/1820f79-f2ce-4866-8133-9250275ab9b3/Grainger-AI-HI.png",
+    "retrieved": "2026-11-29",
+    "note": "Official cover thumbnail; artwork belongs to the respective rights holders."
+  },
+  {
+    "book": "reasoning-from-scratch",
+    "file": "reasoning-from-scratch.jpg",
+    "publisher_page": "https://www.manning.com/books/build-a-reasoning-model-from-scratch",
+    "image_url": "https://images.manning.com/360/480/resize/book/1/b918613-9a87-44e7-92d8-a16fad2f571e/Raschka2-HI.png",
+    "retrieved": "2026-11-29",
+    "note": "Official cover thumbnail; artwork belongs to the respective rights holders."
   }
 ]
