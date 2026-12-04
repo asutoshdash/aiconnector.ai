@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme-init.js"></script>
+  <title>How an AI agent proves who it is: a practical guide to mTLS | AIConnector.ai</title>
+
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:modified_time" content="2026-12-04">
+  <meta name="author" content="AIConnector editorial">
+
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../site-theme.css">
+  <link rel="stylesheet" href="../editorial.css">
+  <script src="../site-theme.js" defer></script>
+  <link rel="stylesheet" href="../enquiry.css">
+  <script src="../enquiry.js" defer></script>
+
+  <meta name="description" content="Follow a bank dispute request from the mTLS handshake to the permission check that decides whether an AI agent can read a case for its user.">
+  <link rel="canonical" href="https://www.aiconnector.ai/blogs/agent-identity-and-mtls.html">
+  <meta property="og:site_name" content="AIConnector.ai">
+  <meta property="og:title" content="How an AI agent proves who it is: a practical guide to mTLS | AIConnector.ai">
+  <meta property="og:description" content="Follow a bank dispute request from the mTLS handshake to the permission check that decides whether an AI agent can read a case for its user.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.aiconnector.ai/blogs/agent-identity-and-mtls.html">
+  <meta property="og:image" content="https://www.aiconnector.ai/images/social/blogs-agent-identity-and-mtls.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two engineers discussing a system diagram in a corporate conference room.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How an AI agent proves who it is: a practical guide to mTLS | AIConnector.ai">
+  <meta name="twitter:description" content="Follow a bank dispute request from the mTLS handshake to the permission check that decides whether an AI agent can read a case for its user.">
+  <meta name="twitter:image" content="https://www.aiconnector.ai/images/social/blogs-agent-identity-and-mtls.png">
+  <meta name="twitter:image:alt" content="Two engineers discussing a system diagram in a corporate conference room.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How an AI agent proves who it is: a practical guide to mTLS",
+        "description": "Follow a bank dispute request from the mTLS handshake to the permission check that decides whether an AI agent can read a case for its user.",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "author": {
+          "@type": "Organization",
+          "name": "AIConnector editorial",
+          "url": "https://www.aiconnector.ai/about.html"
+        },
+        "publisher": { "@id": "https://www.aiconnector.ai/#organization" },
+        "mainEntityOfPage": "https://www.aiconnector.ai/blogs/agent-identity-and-mtls.html",
+        "inLanguage": "en",
+        "@id": "https://www.aiconnector.ai/blogs/agent-identity-and-mtls.html#article",
+        "url": "https://www.aiconnector.ai/blogs/agent-identity-and-mtls.html",
+        "name": "How an AI agent proves who it is: a practical guide to mTLS | AIConnector.ai",
+        "isPartOf": { "@id": "https://www.aiconnector.ai/#website" },
+        "image": "https://www.aiconnector.ai/images/social/blogs-agent-identity-and-mtls.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.aiconnector.ai/blogs/agent-identity-and-mtls.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aiconnector.ai/" },
+          { "@type": "ListItem", "position": 2, "name": "Field guides", "item": "https://www.aiconnector.ai/blogs.html" },
+          { "@type": "ListItem", "position": 3, "name": "How an AI agent proves who it is: a practical guide to mTLS", "item": "https://www.aiconnector.ai/blogs/agent-identity-and-mtls.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../blog-comments.css">
+  <script src="../blog-comments.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to article</a>
+  <header class="global-header"><div class="global-header-inner"><a class="global-brand" href="../index.html" aria-label="AIConnector home"><img src="../logo.svg" width="230" height="40" alt="AIConnector.ai"></a><nav class="global-nav" aria-label="Primary"><a href="../index.html#discover">Discover</a><a href="../blogs.html" aria-current="location">Field guides</a><a href="../books.html">Books</a><a href="../about.html">About</a><a class="global-submit" href="../index.html#submit">Submit a tool</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button></nav></div></header>
+
+  <main id="main-content" tabindex="-1">
+    <article id="article" aria-labelledby="article-title">
+      <header class="editorial-hero">
+        <div class="editorial-shell">
+          <p class="eyebrow">AGENT SECURITY · PRACTICAL FIELD GUIDE</p>
+          <h1 id="article-title">How an AI agent proves who it is: a practical guide to mTLS</h1>
+          <p class="editorial-lede">Follow a bank dispute request from the mTLS handshake to the permission check that decides whether an AI agent can read a case for its user.</p>
+          <p class="update-meta">AIConnector editorial · <time datetime="2026-12-04">4 December 2026</time> · 5 minute read</p>
+        </div>
+      </header>
+
+      <div class="editorial-shell editorial-copy">
+        <a class="editorial-back" href="../blogs.html">← All field guides</a>
+
+        <h2 id="problem">The problem: a trusted agent can still make an unauthorised request</h2>
+        <p>Priya, a bank analyst, asks an AI agent to summarise dispute D42. The agent picks the right tool, but Priya doesn’t have access to that case. The worker running the agent has its own account for scheduled jobs. If the API accepts that account alone, Priya could see a case she would be blocked from opening herself.</p>
+        <p>The Disputes API needs two answers before it returns anything:</p>
+        <ol><li><strong>Authentication: Who is calling?</strong> Did this request come from the registered dispute worker?</li><li><strong>Authorization: What is this caller allowed to do?</strong> May that worker read this specific case for Priya, in the right bank and environment?</li></ol>
+        <p>This guide follows a fictional dispute agent from deployment to the API’s decision to allow or deny the read. Mutual TLS helps the worker prove its identity without sending its private key. A scoped token and a case-level permission check decide whether the read can go ahead.</p>
+        <figure class="storytelling-figure"><img alt="Two engineers discussing a system diagram in a corporate conference room." class="hero" height="887" src="../images/agent-identity-meeting.webp" width="1774"/></figure>
+        <nav aria-label="Contents" class="article-contents"><strong>In this guide</strong><ol><li><a href="#section-1">Give the running software an identity</a></li><li><a href="#section-2">Issue the certificate when the worker starts</a></li><li><a href="#section-3">Prove possession during the same connection</a></li><li><a href="#section-4">Turn identity into a narrowly scoped API call</a></li><li><a href="#section-5">Keep “on behalf of” separate from “on its own”</a></li><li><a href="#section-6">Test the denials before launch</a></li></ol></nav>
+        <h2 id="section-1">1. Give the running software an identity</h2>
+        <p>The model proposes the action. A <strong>worker</strong>, the running application that hosts or executes the agent, makes the actual network call. The worker is what authenticates. A model name, a prompt, and an entry in an agent registry are not credentials.</p>
+        <p>In this design, the platform team registers a workload called <code>dispute-worker</code> with the token issuer. It configures the expected certificate identity and which certificate authority to trust. If the issuer assigns an OAuth client ID, the ID is a name, not a password. With certificate-based client authentication, this flow doesn’t need a separate OAuth client secret. The private key is still sensitive.</p>
+        <p>Registration tells the issuer what to recognise. It doesn’t grant access to any dispute, and it doesn’t require knowing a pod’s private key.</p>
+        <h2 id="section-2">2. Issue the certificate when the worker starts</h2>
+        <p>In our example, a trusted component generates a key pair at startup. It keeps the private key on the workload side and sends a signed certificate signing request containing the <strong>public</strong> key. The certificate authority verifies which workload is asking, then signs and returns a certificate that binds the public key to that workload identity. The authority signs with <strong>its own</strong> private key; it never needs the worker’s.</p>
+        <p>New replicas can receive their own short-lived credentials under the same registered workload identity. Automate renewal, and keep key material out of images, prompts and logs. In a <a href="https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/">SPIFFE</a> deployment, a SPIFFE ID names the workload and an X.509 SVID is a certificate that lets the workload prove that identity. Exactly where the keys are generated and held depends on the implementation.</p>
+        <h2 id="section-3">3. Prove possession during the same connection</h2>
+        <figure class="storytelling-figure"><img alt="TLS handshake: the worker and issuer each verify their peer. The worker sends the client certificate and signs the handshake. Private keys stay local." height="690" src="../images/agent-mtls-handshake.png" width="1200"/><figcaption>The certificate and proof of possession are checked on the same TLS connection.</figcaption></figure>
+        <p>With ordinary HTTPS, the worker already verifies the server’s identity. Mutual TLS (mTLS) adds the reverse check: <strong>the server also authenticates the worker</strong>. Both checks happen within the same TLS connection.</p>
+        <ol><li>The worker verifies that it’s talking to the expected token issuer.</li><li>The issuer requests a client certificate. The worker sends its certificate and a signature made with its private key over the handshake transcript, the messages exchanged so far.</li><li>The issuer validates the certificate chain, validity and registered workload identity. It uses the certificate’s public key to verify the handshake signature.</li></ol>
+        <p>The certificate says whose public key it is. The signature proves the worker can use the matching private key. There’s no callback to the worker, and neither side transmits its private key. In <a href="https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.3">TLS 1.3</a>, the handshake message that carries this proof is called <code>CertificateVerify</code>.</p>
+        <h2 id="section-4">4. Turn identity into a narrowly scoped API call</h2>
+        <p>Now the worker is authenticated to the issuer. It still can’t read D42. It requests a short-lived access token, and the issuer checks the workload’s grant. In this example, the token is valid for the Disputes API, allows only <code>disputes:read</code>, and is restricted to Bank A’s sandbox.</p>
+        <p>The gateway verifies the signed token, including who issued it, who it’s intended for, whether it’s expired and whether it has the scope for that route. Then the Disputes API makes the record-level decision. It looks up D42 within the tenant and sandbox from the <strong>verified</strong> authorization context, not from an agent-supplied header or tool argument. An otherwise valid Bank A token must not unlock Bank B’s records. <a href="https://www.rfc-editor.org/rfc/rfc9068.html#section-4">RFC 9068</a> describes validation for JWT access tokens; tenant and sandbox are application-specific constraints in this example.</p>
+        <p>One subtle point: <strong>using mTLS to get a token doesn’t automatically bind the token to the certificate</strong>. A bearer token can still be used by another holder while it is valid, subject to the resource’s other controls. If you need a copied token alone to be unusable, issue a certificate-bound token and ensure the protected resource’s enforcement point checks that binding on the API connection. <a href="https://www.rfc-editor.org/rfc/rfc8705.html#section-3">RFC 8705</a> specifies that separate mechanism.</p>
+        <h2 id="section-5">5. Keep “on behalf of” separate from “on its own”</h2>
+        <p>A scheduled worker may act under its own narrowly scoped grant. If analyst Priya asks the agent to read D42 <strong>on her behalf</strong>, carry her identity and the agent’s identity separately. In one <a href="https://www.rfc-editor.org/rfc/rfc8693.html#section-4.1">OAuth token exchange</a> design, Priya is the subject and the agent is the actor. The issuer must allow that delegation, and the API still checks Priya’s permission for D42.</p>
+        <p>If Priya can’t read it, don’t retry under the worker’s broader grant or show a summary from memory. A cached copy doesn’t change who is allowed to see the data. The response can be simple: “I can’t access that dispute on your behalf.”</p>
+        <h2 id="section-6">6. Test the denials before launch</h2>
+        <div aria-labelledby="section-6" class="editorial-table-wrap" role="region" tabindex="0"><table class="editorial-table"><tr><th scope="col">Test</th><th scope="col">Expected result</th></tr><tr><td>Trusted issuer, but the certificate identifies a different worker</td><td>Do not authenticate it as the dispute worker.</td></tr><tr><td>Valid certificate, but no dispute-read grant</td><td>Do not issue a token with that scope.</td></tr><tr><td>Valid Bank A sandbox token, Bank B or production case</td><td>Return no record or cross-tenant details.</td></tr><tr><td>Agent has access; the delegated analyst doesn’t</td><td>Deny the read; do not fall back to the agent’s own grant or memory.</td></tr><tr><td>Grant revoked while a token is still valid</td><td>Stop access within the promised window. Test a gateway that misses the revocation event.</td></tr></table></div>
+        <p>For that last test, token expiry and grant revocation are different clocks. If you promise revocation faster than token expiry, use a bounded freshness check for the grant. Push invalidation can make revocation faster; it isn’t sufficient on its own if a gateway misses the notice. Once the freshness limit passes, require a fresh decision or deny the read.</p>
+        <p>The rule I’d take into a design review: <strong>the certificate proves who is calling; the token limits what they can ask for; the API decides whether they can see this record.</strong></p>
+        <p><em>Related: <a href="https://www.aiconnector.ai/blogs/trusting-ai-agent-tool-calls.html">Your AI agent can call tools. But can you trust it?</a></em></p>
+      </div>
+    </article>
+
+    <nav class="guide-topic-links" aria-label="Field guide topics"><strong>Explore by topic</strong><a href="../blogs.html?tag=agent-security#field-guides-title">Agent security</a></nav>
+  <section class="blog-comments" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Join the discussion</h2>
+      <p>Share a question, correction, or something you learned. Sign in with GitHub to comment.</p>
+      <div class="giscus"></div>
+      <p class="comments-fallback">Comments powered by Giscus. You can also <a href="https://github.com/asutoshdash/aiconnector-comments/discussions">browse the discussions on GitHub</a>.</p>
+      <noscript><p>Enable JavaScript to view and leave comments here.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>© 2026 AIConnector.ai</p><p>AI tool discovery · Comparisons · Field guides</p></div></footer>
+</body>
+</html>
