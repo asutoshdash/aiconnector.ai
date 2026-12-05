@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme-init.js"></script>
+  <title>How to make an AI agent’s connections quantum-ready | AIConnector.ai</title>
+
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:modified_time" content="2026-12-05">
+  <meta name="author" content="AIConnector editorial">
+
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../site-theme.css">
+  <link rel="stylesheet" href="../editorial.css">
+  <script src="../site-theme.js" defer></script>
+  <link rel="stylesheet" href="../enquiry.css">
+  <script src="../enquiry.js" defer></script>
+
+  <meta name="description" content="What IBM’s roadmap means for one real engineering decision: which connection should a team upgrade first?">
+  <link rel="canonical" href="https://www.aiconnector.ai/blogs/quantum-ready-agent-connections.html">
+  <meta property="og:site_name" content="AIConnector.ai">
+  <meta property="og:title" content="How to make an AI agent’s connections quantum-ready | AIConnector.ai">
+  <meta property="og:description" content="What IBM’s roadmap means for one real engineering decision: which connection should a team upgrade first?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.aiconnector.ai/blogs/quantum-ready-agent-connections.html">
+  <meta property="og:image" content="https://www.aiconnector.ai/images/social/blogs-quantum-ready-agent-connections.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three stages: encrypted traffic is captured today, kept while the data remains sensitive, and could be decrypted later if the original key exchange is vulnerable.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to make an AI agent’s connections quantum-ready | AIConnector.ai">
+  <meta name="twitter:description" content="What IBM’s roadmap means for one real engineering decision: which connection should a team upgrade first?">
+  <meta name="twitter:image" content="https://www.aiconnector.ai/images/social/blogs-quantum-ready-agent-connections.png">
+  <meta name="twitter:image:alt" content="Three stages: encrypted traffic is captured today, kept while the data remains sensitive, and could be decrypted later if the original key exchange is vulnerable.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to make an AI agent’s connections quantum-ready",
+        "description": "What IBM’s roadmap means for one real engineering decision: which connection should a team upgrade first?",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "author": {
+          "@type": "Organization",
+          "name": "AIConnector editorial",
+          "url": "https://www.aiconnector.ai/about.html"
+        },
+        "publisher": { "@id": "https://www.aiconnector.ai/#organization" },
+        "mainEntityOfPage": "https://www.aiconnector.ai/blogs/quantum-ready-agent-connections.html",
+        "inLanguage": "en",
+        "@id": "https://www.aiconnector.ai/blogs/quantum-ready-agent-connections.html#article",
+        "url": "https://www.aiconnector.ai/blogs/quantum-ready-agent-connections.html",
+        "name": "How to make an AI agent’s connections quantum-ready | AIConnector.ai",
+        "isPartOf": { "@id": "https://www.aiconnector.ai/#website" },
+        "image": "https://www.aiconnector.ai/images/social/blogs-quantum-ready-agent-connections.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.aiconnector.ai/blogs/quantum-ready-agent-connections.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aiconnector.ai/" },
+          { "@type": "ListItem", "position": 2, "name": "Field guides", "item": "https://www.aiconnector.ai/blogs.html" },
+          { "@type": "ListItem", "position": 3, "name": "How to make an AI agent’s connections quantum-ready", "item": "https://www.aiconnector.ai/blogs/quantum-ready-agent-connections.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../blog-comments.css">
+  <script src="../blog-comments.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to article</a>
+  <header class="global-header"><div class="global-header-inner"><a class="global-brand" href="../index.html" aria-label="AIConnector home"><img src="../logo.svg" width="230" height="40" alt="AIConnector.ai"></a><nav class="global-nav" aria-label="Primary"><a href="../index.html#discover">Discover</a><a href="../blogs.html" aria-current="location">Field guides</a><a href="../books.html">Books</a><a href="../about.html">About</a><a class="global-submit" href="../index.html#submit">Submit a tool</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button></nav></div></header>
+
+  <main id="main-content" tabindex="-1">
+    <article id="article" aria-labelledby="article-title">
+      <header class="editorial-hero">
+        <div class="editorial-shell">
+          <svg width="108" height="85" aria-hidden="true" class="illustration" focusable="false" viewBox="0 0 216 170">
+<rect fill="#d4eae6" height="164" rx="24" width="210" x="3" y="3"></rect>
+<rect fill="#fff" height="68" rx="10" stroke="#487269" stroke-width="2" width="86" x="65" y="24"></rect>
+<path d="M100 50v-6a8 8 0 1 1 16 0v6" fill="none" stroke="#0c6b64" stroke-width="4"></path><rect fill="#0c6b64" height="21" rx="4" width="26" x="95" y="50"></rect><path d="M108 57v6" stroke="#fff" stroke-width="2"></path>
+<path d="M26 135c2-22 13-34 28-34s26 12 28 34" fill="#135aaf"></path><circle cx="54" cy="88" fill="#9b563f" r="14"></circle>
+<path d="M134 135c2-22 13-34 28-34s26 12 28 34" fill="#006b64"></path><circle cx="162" cy="88" fill="#c78059" r="14"></circle>
+<path d="M49 145h118M88 116h40" stroke="#487269" stroke-linecap="round" stroke-width="3"></path>
+<path d="M80 124h56l-4 12H84z" fill="#fff"></path>
+</svg>
+          <p class="eyebrow">AGENT SECURITY · PRACTICAL FIELD GUIDE</p>
+          <h1 id="article-title">How to make an AI agent’s connections quantum-ready</h1>
+          <p class="editorial-lede">What IBM’s roadmap means for one real engineering decision: which connection should a team upgrade first?</p>
+          <p class="update-meta">AIConnector editorial · <time datetime="2026-12-05">5 December 2026</time> · Companion to the agent identity and mTLS guide</p>
+        </div>
+      </header>
+
+      <div class="editorial-shell editorial-copy">
+        <a class="editorial-back" href="../blogs.html">← All field guides</a>
+
+
+<section aria-labelledby="problem">
+<h2 id="problem">The problem: encrypted today, sensitive for years</h2>
+<p class="intro">Priya, a bank analyst, asks an AI agent to summarise a dispute. Its worker sends the request through a gateway to the Disputes API. The connection is encrypted today. But the dispute record may still be sensitive years from now. What if someone records the encrypted traffic today and gains the means to read it later?</p>
+<p>This is the risk known as <em>harvest now, decrypt later</em>. The attacker doesn’t need to decrypt the traffic at the time they capture it. If the original key establishment is vulnerable to a future, sufficiently capable quantum computer, the captured session could become readable. There’s a different risk for digital signatures: a future attacker could forge signatures that vulnerable systems still trust. Neither scenario requires predicting a date to start planning. <a href="https://www.ibm.com/downloads/documents/us-en/18acdc5b28e51b8b#page=2">IBM roadmap, pp. 2–3 and 9</a>.</p>
+<figure class="storytelling-figure"><img alt="Three stages: encrypted traffic is captured today, kept while the data remains sensitive, and could be decrypted later if the original key exchange is vulnerable." height="580" src="../images/quantum-captured-traffic.png" width="1200"/><figcaption>Figure 1. Prioritise the traffic whose contents have the longest confidentiality requirements.</figcaption></figure>
+</section>
+<nav aria-label="In this guide" class="article-contents" id="in-this-guide">
+<h3>In this guide</h3>
+<ol><li><a href="#roadmap">IBM’s three migration waves</a></li><li><a href="#handshake">Two jobs a TLS handshake does</a></li><li><a href="#inventory">Build a one-workflow inventory</a></li><li><a href="#pilot">Pilot one connection safely</a></li></ol>
+</nav>
+<section aria-labelledby="roadmap">
+<h2 id="roadmap">1. What IBM’s roadmap actually says</h2>
+<p>IBM puts high-value assets first across three waves: upgrade key establishment for <strong>data in transit</strong>; review encryption and key protection for <strong>data at rest</strong>; and migrate <strong>digital trust</strong>, including authentication, certificates and signatures. The roadmap targets post-quantum key exchange for high-value data flows in 2027 and resilience against IBM’s most relevant quantum risks by 2029. Those are <strong>IBM’s targets</strong>, not universal deadlines or predictions about when current cryptography will break. <a href="https://www.ibm.com/downloads/documents/us-en/18acdc5b28e51b8b#page=3">IBM roadmap, pp. 3 and 7–11</a>.</p>
+<figure class="storytelling-figure"><img alt="IBM’s roadmap has three waves: data in transit, data at rest, and digital trust. Its milestones include key exchange for high-value flows in 2027 and resilience against most relevant risks by 2029." height="580" loading="lazy" src="../images/quantum-migration-waves.png" width="1200"/><figcaption>Figure 2. An editorial summary of IBM’s waves, not a rollout schedule for your organisation.</figcaption></figure>
+<p>The useful principle is <strong>crypto agility</strong>: make it possible to change algorithms and trust settings without rewriting the agent’s business logic. A centrally managed gateway can help, but only if the clients, proxies, libraries and certificate infrastructure on each side can support the change. Keep an explicit list of those dependencies.</p>
+</section>
+<section aria-labelledby="handshake">
+<h2 id="handshake">2. Separate key establishment from authentication</h2>
+<div class="pair">
+<div><h3>Key establishment</h3><p>How do the endpoints establish shared secrets that protect the session? <strong>ML-KEM</strong> is a NIST-standardised mechanism for establishing a shared secret. A hybrid design combines a classical method with a post-quantum one.</p></div>
+<div><h3>Authentication</h3><p>How do the endpoints prove who they are? Certificates and handshake signatures do that job. <strong>ML-DSA</strong> is a NIST-standardised digital signature algorithm. Support for it is a separate migration question.</p></div>
+</div>
+<p>You can upgrade key establishment and still authenticate with classical certificates. That can improve confidentiality against future decryption of captured traffic; it does <strong>not</strong> make the certificates or signatures post-quantum. Likewise, changing how the worker proves its identity does not change which disputes it may read. <a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved">NIST’s post-quantum standards</a>.</p>
+<figure class="storytelling-figure"><img alt="Agent worker connects to a TLS-terminating gateway over TLS connection 1. The gateway then connects separately to the Disputes API over TLS connection 2. Check key establishment and certificates on each." height="580" loading="lazy" src="../images/quantum-gateway-connections.png" width="1200"/><figcaption>Figure 3. This example assumes the gateway terminates TLS and opens a new TLS connection to the API. A gateway configured for TLS passthrough would have a different boundary.</figcaption></figure>
+</section>
+<section aria-labelledby="inventory">
+<h2 id="inventory">3. Build a one-workflow inventory</h2>
+<p>Start with the dispute lookup, not an organisation-wide spreadsheet. For each connection, record where TLS terminates, the <em>negotiated</em> key establishment mechanism, which peer certificates are verified and who issues them, the data’s confidentiality lifetime, and the team that owns the upgrade. This is the start of a <strong>cryptography bill of materials (CBOM)</strong>. Record metadata and dependencies, not private keys, raw tokens or case data. <a href="https://cyclonedx.org/capabilities/cbom/">CycloneDX CBOM</a>.</p>
+<div aria-label="Example inventory table" class="editorial-table-wrap" role="region" tabindex="0">
+<table class="editorial-table">
+<caption>Illustrative inventory. Replace guesses with observations from your environment.</caption>
+<thead><tr><th scope="col">Connection</th><th scope="col">What to verify</th><th scope="col">Who can change it?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Worker → gateway</th><td>Worker’s TLS client, the gateway’s negotiated key establishment, and server and client identities if mTLS is used.</td><td>Agent platform and gateway teams</td></tr>
+<tr><th scope="row">Gateway → API</th><td>What the gateway offers as a client, what the API negotiates, and how upstream peer certificates are verified.</td><td>Gateway and API teams</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">For a full workflow, repeat for outbound calls to model endpoints or tools. Track token signing, backups, trace storage and any downstream services separately; they are not covered by a TLS inventory alone.</p>
+</section>
+<section aria-labelledby="pilot">
+<h2 id="pilot">4. Pilot one connection before expanding</h2>
+<ol>
+<li><strong>Pick one sensitive hop.</strong> Choose based on exposure and how long the data must remain confidential. Confirm that both peers and any intermediaries support the same hybrid configuration.</li>
+<li><strong>Measure what negotiated.</strong> Start in a test environment. Observe representative handshakes from both new and older clients. A successful request is not proof that the hybrid mechanism was negotiated.</li>
+<li><strong>Define the rollout gates.</strong> Compare handshake failures and p95 handshake latency against the baseline. Keep existing certificate and authorisation checks in place. Decide explicitly where classical fallback is allowed, and surface it in monitoring rather than silently counting it as migrated.</li>
+<li><strong>Canary and rehearse rollback.</strong> Start with limited traffic and an approved rollback configuration. Track certificate and signing migrations as separate milestones.</li>
+</ol>
+<aside class="editorial-callout"><p><strong>Done means:</strong> you can show which connections negotiated the new mechanism, which didn’t, and who owns every remaining gap. It does not mean the whole agent platform is quantum-ready.</p></aside>
+</section>
+<footer>
+<p><strong>Companion guide:</strong> <a href="https://www.aiconnector.ai/blogs/agent-identity-and-mtls.html">How an AI agent proves who it is: a practical guide to mTLS</a>.</p>
+<p><strong>Primary source:</strong> <a href="https://www.ibm.com/downloads/documents/us-en/18acdc5b28e51b8b">Setting the standard: IBM’s roadmap to quantum-safe readiness</a>. The fictional dispute workflow and pilot checklist are AIConnector’s application of the roadmap, not IBM product instructions.</p>
+</footer>
+
+      </div>
+    </article>
+
+    <nav class="guide-topic-links" aria-label="Field guide topics"><strong>Explore by topic</strong><a href="../blogs.html?tag=agent-security#field-guides-title">Agent security</a></nav>
+  <section class="blog-comments" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Join the discussion</h2>
+      <p>Share a question, correction, or something you learned. Sign in with GitHub to comment.</p>
+      <div class="giscus"></div>
+      <p class="comments-fallback">Comments powered by Giscus. You can also <a href="https://github.com/asutoshdash/aiconnector-comments/discussions">browse the discussions on GitHub</a>.</p>
+      <noscript><p>Enable JavaScript to view and leave comments here.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>© 2026 AIConnector.ai</p><p>AI tool discovery · Comparisons · Field guides</p></div></footer>
+</body>
+</html>
