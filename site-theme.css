@@ -120,3 +120,28 @@ body.reading-page .prose pre code{color:var(--ink)}
   .guide-options label, .guide-results button { min-height: 44px; }
   .guide-topic-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* A turned page corner on field guides, including homepage features. */
+:is(.writing-grid > .article-card, .homepage .guide-grid > a, .homepage .launch-story) {
+  --fold-size: 1rem;
+  position: relative;
+  border-top-right-radius: 0;
+}
+
+/* Keep the full outer keyboard focus ring visible. */
+:is(.writing-grid > .article-card, .homepage .guide-grid > a, .homepage .launch-story):not(:focus-within) {
+  clip-path: polygon(0 0, calc(100% - var(--fold-size)) 0, 100% var(--fold-size), 100% 100%, 0 100%);
+}
+
+:is(.writing-grid > .article-card, .homepage .guide-grid > a, .homepage .launch-story)::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: var(--fold-size);
+  height: var(--fold-size);
+  border-bottom-left-radius: 3px;
+  background: linear-gradient(45deg, var(--line), var(--panel) 49%, transparent 50%);
+  filter: drop-shadow(-1px 2px 2px #10132330);
+  pointer-events: none;
+}
