@@ -1,6 +1,28 @@
-:root{color-scheme:light dark;--bg:#f5f8fa;--panel:#ffffff;--ink:#172b3e;--muted:#4e6275;--line:#d2dde5;--accent:#08745c;--accent-hover:#075c49;--button-ink:#ffffff;--control-line:#74889a;--tint:#e9f3f0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07111f;--panel:#0d1a2b;--ink:#edf4fb;--muted:#a5b7ca;--line:#26374b;--accent:#78efd0;--accent-hover:#a4f5df;--button-ink:#071a17;--control-line:#58718a;--tint:#13263a;}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#07111f;--panel:#0d1a2b;--ink:#edf4fb;--muted:#a5b7ca;--line:#26374b;--accent:#78efd0;--accent-hover:#a4f5df;--button-ink:#071a17;--control-line:#58718a;--tint:#13263a;}
+@import url("https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+
+:root {
+  color-scheme: light;
+  --font-body: "Geist", Arial, sans-serif;
+  --font-heading: "Clash Grotesk", "Geist", Arial, sans-serif;
+  --bg: #f7f9fc;
+  --panel: #fff;
+  --ink: #1c1c20;
+  --muted: #4c4c54;
+  --line: #d8dbe5;
+  --accent: #2f45de;
+  --accent-hover: #2334ae;
+  --button-ink: white;
+  --control-line: #757987;
+  --tint: #edf1ff;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d0d0e;--panel:#1c1c20;--ink:#f7f9fc;--muted:#c3c4ce;--line:#393a44;--accent:#9ab1ff;--accent-hover:#c2cfff;--button-ink:#101323;--control-line:#808392;--tint:#232633;}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d0d0e;--panel:#1c1c20;--ink:#f7f9fc;--muted:#c3c4ce;--line:#393a44;--accent:#9ab1ff;--accent-hover:#c2cfff;--button-ink:#101323;--control-line:#808392;--tint:#232633;}
 :root[data-theme="light"]{color-scheme:light}
 
 :root {
@@ -14,7 +36,8 @@
   --gds-color-github:var(--ink);--gds-color-github-soft:var(--tint);--gds-color-claude:var(--accent);--gds-color-claude-soft:var(--tint);--gds-color-codex:var(--accent);--gds-color-codex-soft:var(--tint);
   --reading-width:43rem;
 }
-body,body.reading-page,body.reading-page.gradient-bg{background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+body,body.reading-page,body.reading-page.gradient-bg{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65}
+body :is(h1,h2,h3,h4,h5,h6) { font-family: var(--font-heading); font-weight: 600; }
 body::before{display:none}
 [hidden]{display:none!important}
 .global-header{position:relative;z-index:5;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -32,10 +55,10 @@ body::before{display:none}
 .guide-nav ul{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;list-style:none;padding:0}
 .guide-nav a{color:var(--accent)}
 body .article-content{max-width:43rem;font-family:inherit;font-size:1.125rem;line-height:1.75;color:var(--ink)}
-body .article-content :is(h2,h3){font-family:inherit;color:var(--ink)}
+body .article-content :is(h2,h3){font-family:var(--font-heading);color:var(--ink)}
 body .hero-note{background:var(--panel)}
-body .article-card .article-cover{color:#edf4fb}
-body .article-card .cover-label{color:#edf4fb}
+body .article-card .article-cover{color:#f7f9fc}
+body .article-card .cover-label{color:#f7f9fc}
 body .nav-cta,body .button-primary{background:var(--accent);color:var(--button-ink)}
 body .button-primary:hover{background:var(--accent-hover);color:var(--button-ink)}
 body .writing-badge{color:var(--accent)}
