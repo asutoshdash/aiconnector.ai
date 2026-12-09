@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme-init.js"></script>
+  <title>When CI is compromised, can it still ship? A field guide after HashiCorp’s incident | AIConnector.ai</title>
+
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:modified_time" content="2026-12-09">
+  <meta name="author" content="AIConnector editorial">
+
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../site-theme.css">
+  <link rel="stylesheet" href="../editorial.css">
+  <script src="../site-theme.js" defer></script>
+  <link rel="stylesheet" href="../enquiry.css">
+  <script src="../enquiry.js" defer></script>
+
+  <meta name="description" content="What HashiCorp confirmed about its CI incident, and how build teams can separate testing, signing and publishing.">
+  <link rel="canonical" href="https://www.aiconnector.ai/blogs/hashicorp-ci-release-security.html">
+  <meta property="og:site_name" content="AIConnector.ai">
+  <meta property="og:title" content="When CI is compromised, can it still ship? A field guide after HashiCorp’s incident | AIConnector.ai">
+  <meta property="og:description" content="What HashiCorp confirmed about its CI incident, and how build teams can separate testing, signing and publishing.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.aiconnector.ai/blogs/hashicorp-ci-release-security.html">
+  <meta property="og:image" content="https://www.aiconnector.ai/images/social/blogs-hashicorp-ci-release-security.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A worried build team gathers around a monitor showing a failed CI pipeline.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When CI is compromised, can it still ship? A field guide after HashiCorp’s incident | AIConnector.ai">
+  <meta name="twitter:description" content="What HashiCorp confirmed about its CI incident, and how build teams can separate testing, signing and publishing.">
+  <meta name="twitter:image" content="https://www.aiconnector.ai/images/social/blogs-hashicorp-ci-release-security.png">
+  <meta name="twitter:image:alt" content="A worried build team gathers around a monitor showing a failed CI pipeline.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "When CI is compromised, can it still ship? A field guide after HashiCorp’s incident",
+        "description": "What HashiCorp confirmed about its CI incident, and how build teams can separate testing, signing and publishing.",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "author": {
+          "@type": "Organization",
+          "name": "AIConnector editorial",
+          "url": "https://www.aiconnector.ai/about.html"
+        },
+        "publisher": { "@id": "https://www.aiconnector.ai/#organization" },
+        "mainEntityOfPage": "https://www.aiconnector.ai/blogs/hashicorp-ci-release-security.html",
+        "inLanguage": "en",
+        "@id": "https://www.aiconnector.ai/blogs/hashicorp-ci-release-security.html#article",
+        "url": "https://www.aiconnector.ai/blogs/hashicorp-ci-release-security.html",
+        "name": "When CI is compromised, can it still ship? A field guide after HashiCorp’s incident | AIConnector.ai",
+        "isPartOf": { "@id": "https://www.aiconnector.ai/#website" },
+        "image": "https://www.aiconnector.ai/images/social/blogs-hashicorp-ci-release-security.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.aiconnector.ai/blogs/hashicorp-ci-release-security.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aiconnector.ai/" },
+          { "@type": "ListItem", "position": 2, "name": "Field guides", "item": "https://www.aiconnector.ai/blogs.html" },
+          { "@type": "ListItem", "position": 3, "name": "When CI is compromised, can it still ship? A field guide after HashiCorp’s incident", "item": "https://www.aiconnector.ai/blogs/hashicorp-ci-release-security.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../blog-comments.css">
+  <script src="../blog-comments.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to article</a>
+  <header class="global-header"><div class="global-header-inner"><a class="global-brand" href="../index.html" aria-label="AIConnector home"><img src="../logo.svg" width="230" height="40" alt="AIConnector.ai"></a><nav class="global-nav" aria-label="Primary"><a href="../index.html#discover">Discover</a><a href="../blogs.html" aria-current="location">Field guides</a><a href="../books.html">Books</a><a href="../about.html">About</a><a class="global-submit" href="../index.html#submit">Submit a tool</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button></nav></div></header>
+
+  <main id="main-content" tabindex="-1">
+    <article id="article" aria-labelledby="article-title">
+      <header class="editorial-hero">
+        <div class="editorial-shell">
+          <p class="eyebrow">CI SECURITY · FIELD GUIDE</p>
+          <h1 id="article-title">When CI is compromised, can it still ship? A field guide after HashiCorp’s incident</h1>
+          <p class="update-meta">AIConnector editorial · <time datetime="2026-12-09">9 December 2026</time></p>
+        </div>
+      </header>
+      <div class="editorial-shell editorial-copy">
+        <a class="editorial-back" href="../blogs.html">← All field guides</a>
+        <p class="intro">A green test run tells you the code passed its checks. It does not tell you whether the system that built it was allowed to sign or ship it. If one CI job can test code, sign the resulting package, and publish it, a compromise of that job can become a software supply-chain incident. Design the release path so those powers do not travel together.</p>
+        <figure class="storytelling-figure"><img src="../images/hashicorp-ci-build-team.webp" width="1280" height="720" fetchpriority="high" alt="A worried build team gathers around a monitor showing a failed CI pipeline."></figure>
+<figure class="storytelling-figure"><img alt="Two engineers discuss a release decision in an enterprise engineering office." height="788" loading="lazy" src="../images/ci-release-approval.jpg" width="1400"/><figcaption>Illustration: a release approval is a separate decision from a successful build.</figcaption></figure>
+<ol aria-label="Example release flow" class="flow"><li>Isolated test</li><li>Trusted build</li><li>Exact-digest approval</li><li>Verified deploy</li></ol>
+<section><h2>What HashiCorp confirmed</h2><p>HashiCorp says it identified malicious activity in its continuous integration (CI) systems on December 5, 2026. Its bulletin was published December 7 and updated December 8. As of that update, HashiCorp had not found evidence that published community or enterprise releases were compromised. Its review of one signing key found no evidence of compromise, and it reported no unauthorized successful signing in the activity it reviewed. The Vault binaries reviewed passed integrity checks. Other credentials, artifacts and distribution processes remained under investigation. These are scoped findings, not a general all-clear or a confirmed root cause. <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844">Official bulletin HCSEC-2026-64</a>.</p></section>
+<section><h2>1. Separate testing, building and publishing</h2><p>Imagine a payments team shipping a small reconciliation worker. A pull request needs to run tests. An approved commit needs to produce an image. Only the release job needs to promote an approved image to production. Give each job a different identity and only the access it needs.</p><ol><li><strong>Test:</strong> Run proposed changes in disposable runners, with a read-only repository token where possible and no production secrets, signing access, or production cloud roles.</li><li><strong>Build:</strong> Build the approved commit using a protected workflow and isolated runner. Write the candidate and its provenance to staging. Avoid reusing untrusted runners or caches across the release boundary.</li><li><strong>Release:</strong> Use a protected environment and separate release identity. Bind approval to the exact artifact digest. Promote that artifact without rebuilding it or resolving a mutable tag at deployment time.</li></ol><p>Require designated review for changes to workflow files and release policy. Lock workflow dependencies where your platform supports it; otherwise use reviewed full commit SHAs and update them deliberately. Pinning prevents a tag from moving under you; it does not make a reviewed dependency harmless. <a href="https://docs.github.com/en/actions/reference/security/secure-use">GitHub Actions secure use</a>.</p></section>
+<section><h2>2. Make short-lived credentials narrow</h2><p>Replace broadly usable, long-lived CI secrets where practical with short-lived credentials issued to a specific job through OpenID Connect (OIDC). The cloud trust policy must still enforce who qualifies. Bind it to the trusted issuer and the expected audience and subject. Restrict the repository and release environment, and where supported bind the approved workflow identity. The resulting role should only permit the intended operation and registry or deployment target.</p><p>Keep private signing keys out of general CI jobs. If you use a managed signer or a key management service, separately restrict who may request signatures and log what was signed. A protected key can still sign the wrong artifact if the caller is overprivileged. <a href="https://docs.github.com/en/actions/reference/security/oidc">GitHub OIDC claims and trust conditions</a>.</p></section>
+<section><h2>3. Verify at the point of deployment</h2><p>A digest identifies the exact bytes. A signature authenticates a claim under a trusted identity. Provenance records how the artifact was built. The deployment gate should check all three against policy: expected digest, approved source revision, and authorized builder or workflow. If the builder is under investigation, provenance from that builder alone cannot settle whether its output is safe.</p><p><strong>Acceptance check:</strong> In a test environment, use three harmless candidate records: the approved digest with trusted provenance, a different digest signed by the same signer, and the approved digest reported by a nonapproved builder. Expect <strong>allow, deny, deny</strong>. Keep the denial reason in the audit trail. <a href="https://slsa.dev/spec/v1.2/verifying-artifacts">SLSA artifact verification</a>.</p></section>
+<section><h2>4. Rehearse a release pause and recovery</h2><p><strong>Publisher:</strong> Name an incident lead and pause promotion through the suspect path. Preserve CI, identity, signer, and registry logs. Inventory which jobs ran, which credentials were exposed or could have been used, and which digests were signed or published. Revoke or rotate affected credentials as appropriate. Rebuild any suspect candidates from verified source using an independently trusted path. Resume with an explicitly approved digest after the release owner and security team agree on the evidence required.</p><p><strong>Consumer:</strong> As of HashiCorp’s December 8 bulletin, its guidance was to temporarily avoid automated upgrades of Terraform, providers and other HashiCorp software, review relevant logs, pin provider selections with Terraform’s lock file, and use official distribution sources. Check the latest bulletin before changing upgrade policy, and route urgent fixes through a reviewed exception rather than silently disabling patching. A lock file helps prevent unintended provider changes; it does not establish that a previously accepted version is safe. <a href="https://developer.hashicorp.com/terraform/language/files/dependency-lock">Terraform provider lock files</a>.</p></section>
+<section><h2>Apply the same boundary to coding agents</h2><p>Let a coding agent propose a pull request and read test results. Do not give the agent’s ordinary workspace the release identity or allow its own summary to satisfy a deployment gate. The same separation applies if the artifact is an agent package or shared skill: approve and promote the exact digest that passed review and evaluation.</p><p><strong>Start this week:</strong> Pick one critical pipeline. Identify every identity that can publish, then demonstrate in a test environment that a pull-request job has no release authority and that deployment rejects a mismatched digest. Those two checks tell you more than a green build.</p><p>Read next: <a href="https://www.aiconnector.ai/blogs/agent-identity-and-mtls.html">How an AI agent proves who it is</a>.</p></section>
+      </div>
+    </article>
+
+    <nav class="guide-topic-links" aria-label="Field guide topics"><strong>Explore by topic</strong><a href="../blogs.html?tag=agent-security#field-guides-title">Agent security</a></nav>
+  <section class="blog-comments" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Join the discussion</h2>
+      <p>Share a question, correction, or something you learned. Sign in with GitHub to comment.</p>
+      <div class="giscus"></div>
+      <p class="comments-fallback">Comments powered by Giscus. You can also <a href="https://github.com/asutoshdash/aiconnector-comments/discussions">browse the discussions on GitHub</a>.</p>
+      <noscript><p>Enable JavaScript to view and leave comments here.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>© 2026 AIConnector.ai</p><p>AI tool discovery · Comparisons · Field guides</p></div></footer>
+</body>
+</html>
