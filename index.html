@@ -14,7 +14,7 @@
 <script src="site-theme.js" defer></script>
 <link rel="stylesheet" href="enquiry.css">
 <script src="enquiry.js" defer></script>
-<link rel="stylesheet" href="homepage.css?v=grotesk">
+<link rel="stylesheet" href="homepage.css?v=ai-native-1">
 
 <meta name="description" content="Learn agentic AI through practical field guides, discover tools for real workflows, and connect with Asutosh to build your skills or explore AI adoption for your organisation.">
 <link rel="canonical" href="https://www.aiconnector.ai/">
@@ -69,7 +69,6 @@
 </script>
 <style>
 /* Homepage positioning update: scoped to this page; shared assets stay unchanged. */
-.homepage .launch-copy h1 {font-size:clamp(2.85rem,4.5vw,4.6rem);}
 .homepage .ai-connect {padding-block:64px;border-bottom:1px solid var(--line);}
 .ai-connect-intro {max-width:760px;}
 .ai-connect-intro > p:last-child {color:var(--muted);line-height:1.75;margin-top:20px;}
@@ -79,7 +78,7 @@
 .ai-connect-paths h3 {max-width:440px;}
 .ai-connect-paths p:not(.eyebrow) {color:var(--muted);line-height:1.75;margin:18px 0 22px;}
 .ai-connect .text-link {white-space:normal;display:inline-flex;align-items:center;min-height:44px;}
-@media(max-width:640px){.homepage .ai-connect{padding-block:44px}.ai-connect-paths{grid-template-columns:1fr;gap:16px;margin:24px 0}.ai-connect-paths article{padding:22px}.ai-connect>.button{width:100%;text-align:center}.homepage .launch-copy h1{font-size:clamp(2.5rem,10vw,3.7rem);}}
+@media(max-width:640px){.homepage .ai-connect{padding-block:44px}.ai-connect-paths{grid-template-columns:1fr;gap:16px;margin:24px 0}.ai-connect-paths article{padding:22px}.ai-connect>.button{width:100%;text-align:center}}
 </style>
 </head>
 <body class="homepage">
@@ -87,31 +86,29 @@
 <header class="global-header"><div class="global-header-inner"><a class="global-brand" href="index.html" aria-label="AIConnector home"><img src="logo.svg" width="230" height="40" alt="AIConnector.ai"></a><nav class="global-nav" aria-label="Primary navigation"><a href="index.html#discover" aria-current="page">Discover</a><a href="blogs.html">Field guides</a><a href="books.html">Books</a><a href="about.html">About</a><a href="about.html#contact">Work with me</a><a class="global-submit" href="index.html#submit">Submit a tool</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button></nav></div></header>
 <main id="main-content" tabindex="-1">
 <section class="launch-hero" aria-labelledby="launch-title">
-  <div class="hero-aura" aria-hidden="true"></div>
-  <div class="shell launch-grid">
+  <div class="launch-banner">
     <div class="launch-copy">
-      <a class="launch-news" href="blogs/safe-ai-agent-model-upgrades.html"><span>NEW FIELD GUIDE</span> A new model landed. Is your AI agent ready to upgrade? <b aria-hidden="true">↗</b></a>
-      <p class="launch-kicker">LEARN. APPLY. TRANSFORM.</p>
-      <h1 id="launch-title">Understand agentic AI.<br><em>Put it to work.</em></h1>
-      <p class="launch-lede">Practical field guides and tool discovery for people and teams building with AI. Start with the fundamentals, apply them to real workflows, and explore what adoption could look like for your organisation.</p>
-      <form class="launch-search" action="index.html#discover" method="get" role="search" aria-label="Find an AI tool">
-        <label class="sr-only" for="launch-query">Search AI tools, tasks, or integrations</label>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-        <input type="search" id="launch-query" name="q" placeholder="What do you want to accomplish?" autocomplete="off">
-        <button type="submit">Find tools <span aria-hidden="true">↗</span></button>
-      </form>
-      <div class="launch-actions"><a href="blogs.html">Read the field guides <span aria-hidden="true">↗</span></a><a href="about.html#contact">Discuss your AI goals <span aria-hidden="true">↗</span></a><a href="#discover">Explore all 40 tools <span aria-hidden="true">↓</span></a></div>
-      <p class="launch-footnote"><span aria-hidden="true">✦</span> Tools across teams. Grounded in official sources.</p>
+      <p class="launch-brand">AIConnector.ai</p>
+      <h1 id="launch-title">Become AI-native.</h1>
+      <p class="launch-lede">Learn from field guides. Try a tool on a real task. Build a workflow you can trust.</p>
     </div>
-    <div class="workflow-art" role="img" aria-label="Illustrative AI workflow: connect tools and context, build with an agent, then evaluate the result. The diagram does not represent a running integration.">
-      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-      <svg class="workflow-wires" viewBox="0 0 560 520" fill="none" aria-hidden="true"><path d="M120 115H200Q230 115 230 150V230M440 135H355Q330 135 330 165V230M130 395H205Q235 395 235 365V300M440 385H360Q330 385 330 355V300" stroke="#405c96" stroke-width="1.5"/><path class="wire-signal" d="M120 115H200Q230 115 230 150V230M440 135H355Q330 135 330 165V230M130 395H205Q235 395 235 365V300M440 385H360Q330 385 330 355V300" stroke="#6e91ff" stroke-width="2" stroke-dasharray="20 240"/></svg>
-      <div class="workflow-center"><span class="hub-symbol">✳</span><strong>Make it<br>work together.</strong><span>YOUR AI WORKFLOW</span></div>
-      <div class="workflow-node node-build"><span class="node-step">01 / BUILD</span><div class="node-icons"><img src="images/tools/claude-code.png" width="32" height="32" alt=""><img src="images/tools/cursor.svg" width="32" height="32" alt=""></div><strong>Find your copilot.</strong><span>Coding agents</span></div>
-      <div class="workflow-node node-connect"><span class="node-step">02 / CONNECT</span><div class="node-icons"><img src="images/tools/github.svg" width="32" height="32" alt=""><img src="images/tools/notion.png" width="32" height="32" alt=""><img src="images/tools/slack.png" width="32" height="32" alt=""></div><strong>Give it context.</strong><span>MCP connectors</span></div>
-      <div class="workflow-node node-orchestrate"><span class="node-step">03 / ORCHESTRATE</span><div class="node-icons"><img src="images/tools/langgraph.svg" width="32" height="32" alt=""><img src="images/tools/n8n.png" width="32" height="32" alt=""></div><strong>Build the system.</strong><span>Frameworks &amp; workflows</span></div>
-      <div class="workflow-node node-evaluate"><span class="node-step">04 / EVALUATE</span><div class="node-icons"><img src="images/tools/langfuse.png" width="32" height="32" alt=""><img src="images/tools/promptfoo.svg" width="32" height="32" alt=""></div><strong>Know what works.</strong><span>Evaluation &amp; observability</span></div>
-      <span class="art-caption">A connected stack. A deliberate choice.</span>
+    <img class="launch-photo" src="images/ai-native-professional.webp" width="1774" height="887"
+         alt="A professional checking a project report beside her laptop." fetchpriority="high">
+  </div>
+  <div class="shell launch-tools">
+    <form class="launch-search" action="index.html#discover" method="get" role="search" aria-label="Find an AI tool">
+      <label class="sr-only" for="launch-query">Search AI tools, tasks, or integrations</label>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="launch-query" name="q" placeholder="Search tools by task or name" autocomplete="off">
+      <button type="submit">Find tools <span aria-hidden="true">↗</span></button>
+    </form>
+    <div class="launch-links">
+      <div class="launch-actions">
+        <a href="blogs.html">Read the field guides <span aria-hidden="true">↗</span></a>
+        <a href="#discover">Explore all 40 tools <span aria-hidden="true">↓</span></a>
+        <a href="about.html#contact">Discuss your AI goals <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="launch-news" href="blogs/safe-ai-agent-model-upgrades.html"><span>NEW GUIDE</span> Is your AI agent ready for a model upgrade? <b aria-hidden="true">↗</b></a>
     </div>
   </div>
   <div class="shell ecosystem-strip"><p>A few of the tools you’ll discover</p><div><span><img src="images/tools/claude-code.png" width="24" height="24" alt="">Claude Code</span><span><img src="images/tools/cursor.svg" width="24" height="24" alt="">Cursor</span><span><img src="images/tools/github.svg" width="24" height="24" alt="">GitHub</span><span><img src="images/tools/langgraph.svg" width="24" height="24" alt="">LangGraph</span><span><img src="images/tools/n8n.png" width="24" height="24" alt="">n8n</span></div></div>
