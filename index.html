@@ -14,7 +14,8 @@
 <script src="site-theme.js" defer></script>
 <link rel="stylesheet" href="enquiry.css">
 <script src="enquiry.js" defer></script>
-<link rel="stylesheet" href="homepage.css?v=ai-native-1">
+<link rel="stylesheet" href="homepage.css?v=agent-carousel-3">
+<script src="hero-carousel.js" defer></script>
 
 <meta name="description" content="Learn agentic AI through practical field guides, discover tools for real workflows, and connect with Asutosh to build your skills or explore AI adoption for your organisation.">
 <link rel="canonical" href="https://www.aiconnector.ai/">
@@ -85,15 +86,41 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="global-header"><div class="global-header-inner"><a class="global-brand" href="index.html" aria-label="AIConnector home"><img src="logo.svg" width="230" height="40" alt="AIConnector.ai"></a><nav class="global-nav" aria-label="Primary navigation"><a href="index.html#discover" aria-current="page">Discover</a><a href="blogs.html">Field guides</a><a href="books.html">Books</a><a href="about.html">About</a><a href="about.html#contact">Work with me</a><a class="global-submit" href="index.html#submit">Submit a tool</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>Switch theme</button></nav></div></header>
 <main id="main-content" tabindex="-1">
-<section class="launch-hero" aria-labelledby="launch-title">
-  <div class="launch-banner">
+<section class="launch-hero" aria-label="Get started with AI">
+  <div class="launch-banner" role="group" aria-roledescription="carousel" aria-label="Featured topics">
     <div class="launch-copy">
       <p class="launch-brand">AIConnector.ai</p>
-      <h1 id="launch-title">Become AI-native.</h1>
-      <p class="launch-lede">Learn from field guides. Try a tool on a real task. Build a workflow you can trust.</p>
+      <h1 class="slide-stack" id="launch-title">
+        <span>Become AI-native.</span>
+        <span aria-hidden="true">Build an <em>AI agent.</em></span>
+      </h1>
+      <p class="launch-lede slide-stack">
+        <span>Learn from field guides. Try a tool on a real task. Build a workflow you can trust.</span>
+        <span aria-hidden="true">Go from prototype to production with the OpenAI Agents SDK, Google ADK or LangChain.</span>
+      </p>
     </div>
-    <img class="launch-photo" src="images/ai-native-professional.webp" width="1774" height="887"
-         alt="A professional checking a project report beside her laptop." fetchpriority="high">
+    <div class="launch-photos slide-stack">
+      <img class="launch-photo" src="images/ai-native-professional.webp" width="1774" height="887"
+           alt="A professional checking a project report beside her laptop." fetchpriority="high">
+      <img class="agent-lifecycle" src="images/agent-lifecycle.svg" width="720" height="660"
+           alt="Define the goal and permissions. Connect the model, tools and data. Test real tasks and edge cases. Roll out in stages with a rollback plan. Monitor errors, latency and cost. Turn failures into regression tests and repeat."
+           aria-hidden="true" fetchpriority="low">
+    </div>
+    <div class="slide-controls" hidden>
+      <button type="button" class="slide-play" aria-label="Pause slideshow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3 2h4v12H3zM9 2h4v12H9z"/>
+        </svg>
+      </button>
+      <button type="button" class="slide-prev" aria-label="Previous slide">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg>
+      </button>
+      <span class="slide-count" aria-hidden="true">1 / 2</span>
+      <button type="button" class="slide-next" aria-label="Next slide">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
+      </button>
+      <span class="sr-only" role="status"></span>
+    </div>
   </div>
   <div class="shell launch-tools">
     <form class="launch-search" action="index.html#discover" method="get" role="search" aria-label="Find an AI tool">

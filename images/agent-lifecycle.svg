@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="660" viewBox="0 0 720 660" role="img" aria-labelledby="title desc">
+  <title id="title">AI agent lifecycle</title>
+  <desc id="desc">Design the task, build the agent, evaluate it, deploy gradually, monitor the results and improve the next version using failures from production.</desc>
+  <style>
+    text { font: 26px Arial, sans-serif; text-anchor: middle; fill: #c4dbf9 }
+    .stage { font-size: 34px; letter-spacing: -.5px; fill: white }
+    #tile, .glyph { transform: scale(.72) }
+    .glyph { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#376cff" stop-opacity=".6"/>
+      <stop offset=".52" stop-color="#1965ff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#1648c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".4" y2="1">
+      <stop stop-color="currentColor" stop-opacity=".26"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity=".025"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2=".2">
+      <stop stop-color="#5081ff"/><stop offset=".48" stop-color="#73efff"/><stop offset="1" stop-color="#8878ff"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".85" y2=".8">
+      <stop stop-color="#7eefff"/><stop offset=".5" stop-color="#3585ff"/><stop offset="1" stop-color="#654bff"/>
+    </linearGradient>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6 1.4 3Z" fill="#6fdfff"/>
+    </marker>
+    <g id="tile">
+      <rect x="-44" y="-44" width="88" height="88" rx="26" fill="currentColor" opacity=".08"/>
+      <rect x="-38" y="-38" width="76" height="76" rx="20" fill="url(#glass)" stroke="currentColor" stroke-opacity=".85" stroke-width="2"/>
+    </g>
+    <path id="layer" d="M-90 -6 -9 -48Q0 -53 9 -48L90 -6Q100 0 90 6L9 48Q0 53-9 48L-90 6Q-100 0-90 -6Z"/>
+  </defs>
+  <circle cx="360" cy="330" r="315" fill="url(#halo)"/>
+  <g fill="none" stroke="#69c9ff" stroke-width="2.5" marker-end="url(#tip)">
+    <path d="M410 94Q482 98 535 150"/>
+    <path d="M569 298V345"/>
+    <path d="M544 507Q504 541 437 550"/>
+    <path d="M286 550Q218 541 180 510"/>
+    <path d="M151 350V303"/>
+    <path d="M181 154Q236 98 305 94"/>
+  </g>
+  <!-- Each layer represents one part of the agent: tools, context and the model. -->
+  <g transform="translate(360 330) scale(.70)">
+    <circle r="134" fill="none" stroke="#559eff" stroke-dasharray="2 8" stroke-width="2"/>
+    <circle r="122" fill="#102d77" fill-opacity=".38" stroke="#6ac6ff" stroke-opacity=".42"/>
+    <use href="#layer" y="40" stroke="url(#edge)" stroke-width="3" fill="#151d72"/>
+    <use href="#layer" y="11" stroke="url(#edge)" stroke-width="3" fill="#253eb5"/>
+    <use href="#layer" y="-19" stroke="#9adcff" stroke-width="2" fill="#123789"/>
+    <use href="#layer" y="-27" stroke="#affaff" stroke-width="2" fill="url(#face)"/>
+    <g transform="translate(0 -26)" stroke="white" stroke-width="4" fill="white">
+      <path d="M-33 4 0-12 33 4M0-12V15" fill="none"/>
+      <circle cx="-33" cy="4" r="5"/><circle cy="-12" r="7"/><circle cx="33" cy="4" r="5"/><circle cy="15" r="5"/>
+    </g>
+  </g>
+  <g transform="translate(360 94)" color="#61eaff">
+    <use href="#tile"/>
+    <g class="glyph"><circle r="20"/><circle r="10"/><path d="M0 0 21-21M16-16v-7m0 7h7"/></g>
+    <text class="stage" y="63">Design</text>
+    <text y="94">Goals &amp; limits</text>
+  </g>
+  <g transform="translate(569 183)" color="#82b4ff">
+    <use href="#tile"/>
+    <g class="glyph"><path d="m-11-12-13 12 13 12M11-12 24 0 11 12M6-20-6 20"/></g>
+    <text class="stage" y="63">Build</text>
+    <text y="94">Model &amp; tools</text>
+  </g>
+  <g transform="translate(569 395)" color="#c9acff">
+    <use href="#tile"/>
+    <path class="glyph" d="M0-22 18-15V0Q18 12 0 23Q-18 12-18 0V-15ZM-8-1-2 5 9-7"/>
+    <text class="stage" y="63">Evaluate</text>
+    <text y="94">Edge cases</text>
+  </g>
+  <g transform="translate(360 493)" color="#ffc470">
+    <use href="#tile"/>
+    <path class="glyph" d="M0 7V-21M-11-10 0-21 11-10M-20 6V15Q-20 19-16 19H16Q20 19 20 15V6"/>
+    <text class="stage" y="63">Deploy</text>
+    <text y="94">Rollout &amp; rollback</text>
+  </g>
+  <g transform="translate(151 395)" color="#5ff3bc">
+    <use href="#tile"/>
+    <path class="glyph" d="M-24 2H-13L-6-18 5 18 13 2H24"/>
+    <text class="stage" y="63">Monitor</text>
+    <text y="94">Cost &amp; latency</text>
+  </g>
+  <g transform="translate(151 183)" color="#66dfff">
+    <use href="#tile"/>
+    <path class="glyph" d="M-20-3C-17-22 10-24 18-7M18-18V-6H6M20 3C17 22-10 24-18 7M-18 18V6H-6"/>
+    <text class="stage" y="63">Improve</text>
+    <text y="94">Retest failures</text>
+  </g>
+</svg>
