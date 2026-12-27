@@ -62,5 +62,45 @@
     "image_url": "https://images.manning.com/360/480/resize/book/1/b918613-9a87-44e7-92d8-a16fad2f571e/Raschka2-HI.png",
     "retrieved": "2026-11-29",
     "note": "Official cover thumbnail; artwork belongs to the respective rights holders."
+  },
+  {
+    "book": "context-engineering",
+    "file": null,
+    "publisher_page": "https://www.manning.com/books/context-engineering",
+    "image_url": null,
+    "retrieved": "2026-12-27",
+    "note": "AIConnector editorial text marker, not official cover artwork. Publisher page verified."
+  },
+  {
+    "book": "build-agent-from-scratch",
+    "file": null,
+    "publisher_page": "https://www.manning.com/books/build-an-ai-agent-from-scratch",
+    "image_url": null,
+    "retrieved": "2026-12-27",
+    "note": "AIConnector editorial text marker, not official cover artwork. Publisher page verified."
+  },
+  {
+    "book": "mcp-a2a-systems",
+    "file": null,
+    "publisher_page": "https://www.oreilly.com/library/view/design-multi-agent-ai/9781806116478/",
+    "image_url": null,
+    "retrieved": "2026-12-27",
+    "note": "AIConnector editorial text marker, not official cover artwork. Publisher page verified."
+  },
+  {
+    "book": "intro-ml-systems",
+    "file": null,
+    "publisher_page": "https://mlsysbook.ai/vol1/",
+    "image_url": null,
+    "retrieved": "2026-12-27",
+    "note": "AIConnector editorial text marker, not official cover artwork. Publisher page verified."
+  },
+  {
+    "book": "ai-systems-performance",
+    "file": null,
+    "publisher_page": "https://www.oreilly.com/library/view/ai-systems-performance/9798341627772/",
+    "image_url": null,
+    "retrieved": "2026-12-27",
+    "note": "AIConnector editorial text marker, not official cover artwork. Publisher page verified."
   }
 ]

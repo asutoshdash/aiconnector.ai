@@ -6,7 +6,7 @@
 .books-method-link, .selection-notes a, .book-card a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .reading-paths { padding-block: 3rem; }
 .reading-paths h2, .shelf-heading h2, .selection-notes h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; letter-spacing: -.03em; margin-block: .6rem 1rem; }
-.path-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
+.path-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
 .path-grid a { display: grid; gap: .65rem; padding: 1.3rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); color: var(--ink); text-decoration: none; }
 .path-grid a:hover { border-color: var(--accent); }
 .path-grid span { color: var(--muted); font-size: .7rem; letter-spacing: .05em; }
@@ -28,6 +28,7 @@
 .book-card footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .selection-notes { border-top: 1px solid var(--line); padding-block: 3rem 5rem; }
 .selection-notes p { max-width: 75ch; margin-block: 1rem; color: var(--muted); }
+@media(min-width: 48.01rem) and (max-width: 64rem) { .path-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 48rem) { .path-grid, .book-grid { grid-template-columns: minmax(0,1fr); } }
 
 .book-card-heading { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.3rem; align-items: start; }
@@ -36,3 +37,7 @@
   .book-card-heading { grid-template-columns: minmax(0, 1fr); }
   .book-card .book-cover { width: 8.5rem; }
 }
+
+.book-text-marker { box-sizing: border-box; min-height: 10rem; padding: .8rem; background: var(--tint); color: var(--ink); border: 1px solid var(--line); border-top: 4px solid var(--accent); display: flex !important; flex-direction: column; gap: .65rem; justify-content: space-between; box-shadow: none !important; }
+.book-text-marker span, .book-text-marker small { font-size: .63rem; color: var(--muted); line-height: 1.3; }
+.book-text-marker strong { font-size: .95rem; line-height: 1.25; overflow-wrap: anywhere; }
