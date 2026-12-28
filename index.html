@@ -14,8 +14,8 @@
 <script src="site-theme.js" defer></script>
 <link rel="stylesheet" href="enquiry.css">
 <script src="enquiry.js" defer></script>
-<link rel="stylesheet" href="homepage.css?v=agent-carousel-3">
-<script src="hero-carousel.js" defer></script>
+<link rel="stylesheet" href="homepage.css?v=carousel-7">
+<script src="hero-carousel.js?v=6" defer></script>
 
 <meta name="description" content="Learn agentic AI through practical field guides, discover tools for real workflows, and connect with Asutosh to build your skills or explore AI adoption for your organisation.">
 <link rel="canonical" href="https://www.aiconnector.ai/">
@@ -88,36 +88,73 @@
 <main id="main-content" tabindex="-1">
 <section class="launch-hero" aria-label="Get started with AI">
   <div class="launch-banner" role="group" aria-roledescription="carousel" aria-label="Featured topics">
-    <div class="launch-copy">
-      <p class="launch-brand">AIConnector.ai</p>
-      <h1 class="slide-stack" id="launch-title">
-        <span>Become AI-native.</span>
-        <span aria-hidden="true">Build an <em>AI agent.</em></span>
-      </h1>
-      <p class="launch-lede slide-stack">
-        <span>Learn from field guides. Try a tool on a real task. Build a workflow you can trust.</span>
-        <span aria-hidden="true">Go from prototype to production with the OpenAI Agents SDK, Google ADK or LangChain.</span>
-      </p>
-    </div>
-    <div class="launch-photos slide-stack">
+    <div class="launch-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+      <div class="launch-copy">
+        <p class="launch-brand">AIConnector.ai</p>
+        <h1 id="launch-title">Become AI-native.</h1>
+        <p class="launch-lede">Learn from field guides. Try a tool on a real task. Build a workflow you can trust.</p>
+      </div>
       <img class="launch-photo" src="images/ai-native-professional.webp" width="1774" height="887"
            alt="A professional checking a project report beside her laptop." fetchpriority="high">
-      <img class="agent-lifecycle" src="images/agent-lifecycle.svg" width="720" height="660"
-           alt="Define the goal and permissions. Connect the model, tools and data. Test real tasks and edge cases. Roll out in stages with a rollback plan. Monitor errors, latency and cost. Turn failures into regression tests and repeat."
-           aria-hidden="true" fetchpriority="low">
+    </div>
+    <div class="launch-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+      <div class="launch-copy">
+        <p class="launch-brand">AIConnector.ai</p>
+        <h2>Build an AI agent.</h2>
+        <p class="launch-lede">Go from prototype to production with the OpenAI Agents SDK, Google ADK or LangChain.</p>
+      </div>
+      <svg class="agent-lifecycle" viewBox="0 0 720 660" role="img" aria-label="Define the goal and permissions. Connect the model, tools and data. Test real tasks and edge cases. Roll out in stages with a rollback plan. Monitor errors, latency and cost. Turn failures into regression tests and repeat.">
+        <use href="images/agent-lifecycle.svg?v=2#agent-cycle"/>
+      </svg>
+    </div>
+    <div class="launch-slide choice-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+      <div class="launch-copy">
+        <p class="launch-brand">AIConnector.ai</p>
+        <h2>How much AI do you need?</h2>
+        <p class="launch-lede">Compare build effort, upkeep, cost, latency and accuracy for yourself or your team.</p>
+        <button type="button" class="choice-open" aria-haspopup="dialog" aria-controls="choice-guide">Compare approaches <span aria-hidden="true">↗</span></button>
+      </div>
+      <dl class="choice-map">
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2C4 11 20 11 20 19v2"/></svg>Manual work</dt>
+          <dd>Rare tasks that need judgment</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h13l-3-3m3 3-3 3M20 15v4H7l3 3m-3-3 3-3"/><circle cx="4" cy="13" r="2"/><circle cx="20" cy="11" r="2"/></svg>Automation</dt>
+          <dd>Fixed rules and predictable steps</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9V3h15v18H5v-5M11 8h5m-5 4h5m-5 4h3M2 12l2 2 4-5"/></svg>Skill</dt>
+          <dd>Teach AI a repeatable procedure</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5m8-5v5M5 8h14v3C19 20 5 20 5 11zM12 18v4"/></svg>MCP connector</dt>
+          <dd>Give AI access to live data or tools</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 12h2c3 0 1-7 6-7M10 12c3 0 1 7 6 7"/></svg>AI agent</dt>
+          <dd>Let AI choose steps as facts change</dd>
+        </div>
+      </dl>
     </div>
     <div class="slide-controls" hidden>
       <button type="button" class="slide-play" aria-label="Pause slideshow">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M3 2h4v12H3zM9 2h4v12H9z"/>
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" opacity=".22"/>
+          <path class="slide-timer" pathLength="100" stroke-width="2" stroke-linecap="round" d="M18 2C26.84 2 34 9.16 34 18S26.84 34 18 34 2 26.84 2 18 9.16 2 18 2Z"/>
+          <path fill="currentColor" d="M13.5 13h3v10h-3zM19.5 13h3v10h-3z"/>
         </svg>
       </button>
+      <button type="button" class="slide-marker" aria-label="Show Become AI-native" aria-current="true">01</button>
+      <span class="slide-rule" aria-hidden="true"></span>
+      <button type="button" class="slide-marker" aria-label="Show Build an AI agent">02</button>
+      <span class="slide-rule" aria-hidden="true"></span>
+      <button type="button" class="slide-marker" aria-label="Show How much AI do you need?">03</button>
       <button type="button" class="slide-prev" aria-label="Previous slide">
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
       </button>
-      <span class="slide-count" aria-hidden="true">1 / 2</span>
       <button type="button" class="slide-next" aria-label="Next slide">
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
       </button>
       <span class="sr-only" role="status"></span>
     </div>
@@ -510,5 +547,111 @@
 </main>
 <footer class="shell footer"><p>© 2026 AIConnector.ai</p><div><a href="about.html">About AIConnector.ai</a><a href="#standards">Editorial approach</a><a href="about.html#contact">Contact</a></div></footer>
 <aside class="compare-bar" aria-label="Tool comparison" hidden><div class="shell compare-inner"><p id="selection-status" role="status">0 of 3 selected</p><div><button id="clear-selection" type="button" class="reset-button">Clear</button><button id="open-compare" type="button" class="button" disabled>Compare tools</button></div></div></aside>
+<dialog id="choice-guide" aria-labelledby="choice-title">
+  <div class="choice-header">
+    <h2 id="choice-title">How much AI do you need?</h2>
+    <form method="dialog"><button class="choice-close" autofocus aria-label="Close comparison">✕</button></form>
+  </div>
+  <div class="choice-body">
+    <p>Start with the simplest approach that meets your accuracy and response time targets. Combine approaches when needed. For example, an agent can follow a Skill and use an MCP connector to look up records.</p>
+    <fieldset class="choice-scope">
+      <legend class="sr-only">Choose whose work to compare</legend>
+      <label><input type="radio" name="scope" value="individual" checked>For me</label>
+      <label><input type="radio" name="scope" value="team">For my team</label>
+    </fieldset>
+    <p class="solo-example"><strong>Example · Weekly update</strong> Write a one-off report yourself. If you repeat the same format, try a Skill. Add a connector if you need current project data.</p>
+    <p class="team-example"><strong>Example · Support queue</strong> Route tickets with fixed rules. Consider an agent when investigation steps vary. Keep people responsible for exceptions and approvals.</p>
+    <table>
+      <caption class="sr-only">Typical tradeoffs by approach, assuming existing tools where available</caption>
+      <thead><tr><th scope="col">Approach</th><th scope="col">Build</th><th scope="col">Operations</th><th scope="col">Cost</th><th scope="col">Latency</th><th scope="col">Accuracy</th></tr></thead>
+      <tbody class="solo-example">
+        <tr>
+          <th scope="row">Manual work</th>
+          <td>No setup. Write the update yourself.</td>
+          <td>Gather and check notes each time.</td>
+          <td>Your time per update.</td>
+          <td>Depends on your availability.</td>
+          <td>Good for nuance. Check for omissions.</td>
+        </tr>
+        <tr>
+          <th scope="row">Automation</th>
+          <td>Schedule a template with fixed fields.</td>
+          <td>Fix broken mappings when inputs change.</td>
+          <td>Setup time plus fees per run.</td>
+          <td>Usually fast once triggered.</td>
+          <td>Exact for known rules. Flag missing fields.</td>
+        </tr>
+        <tr>
+          <th scope="row">Skill</th>
+          <td>Save your format, examples and instructions.</td>
+          <td>Revise examples as your needs change.</td>
+          <td>Model usage and editing time.</td>
+          <td>Wait for the model to draft.</td>
+          <td>Check dates and claims against notes.</td>
+        </tr>
+        <tr>
+          <th scope="row">MCP connector</th>
+          <td>Connect your tracker and grant read access.</td>
+          <td>Keep access and project filters current.</td>
+          <td>Connector or API fees plus AI usage.</td>
+          <td>Each lookup adds a round trip.</td>
+          <td>Verify the project, date range and source.</td>
+        </tr>
+        <tr>
+          <th scope="row">AI agent</th>
+          <td>Define when to investigate a blocker or ask you.</td>
+          <td>Review failed runs and limit retries.</td>
+          <td>Variable model and tool calls per task.</td>
+          <td>Multiple steps can delay the draft.</td>
+          <td>Check evidence for each conclusion.</td>
+        </tr>
+      </tbody>
+      <tbody class="team-example">
+        <tr>
+          <th scope="row">Manual work</th>
+          <td>Agree on a checklist and escalation rules.</td>
+          <td>Staff the queue and review samples.</td>
+          <td>Staff time grows with volume.</td>
+          <td>Queue and handoff delays.</td>
+          <td>Compare reviewer decisions on hard cases.</td>
+        </tr>
+        <tr>
+          <th scope="row">Automation</th>
+          <td>Encode routing rules and test exceptions.</td>
+          <td>Handle alerts, retries and rule changes.</td>
+          <td>Setup and maintenance plus run fees.</td>
+          <td>Typically fast for standard tickets.</td>
+          <td>Measure misroutes and catch unmatched tickets.</td>
+        </tr>
+        <tr>
+          <th scope="row">Skill</th>
+          <td>Save reply guidelines and examples.</td>
+          <td>Version changes and retest sample tickets.</td>
+          <td>Model calls plus review time.</td>
+          <td>Draft time plus any approval wait.</td>
+          <td>Score replies against policy and tone.</td>
+        </tr>
+        <tr>
+          <th scope="row">MCP connector</th>
+          <td>Scope access by role. Budget more for a custom server.</td>
+          <td>Monitor access, uptime and API changes.</td>
+          <td>API, hosting and support costs.</td>
+          <td>Network calls and rate limits add delay.</td>
+          <td>Verify customer identity and record freshness.</td>
+        </tr>
+        <tr>
+          <th scope="row">AI agent</th>
+          <td>Define tools, approval gates and test cases.</td>
+          <td>Trace runs and plan for escalation and rollback.</td>
+          <td>Track calls, retries and human intervention.</td>
+          <td>Variable. Cap steps and set timeouts.</td>
+          <td>Measure resolution rates and flag incorrect actions.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Run a small trial.</strong> Compare the same cases with your current process. Count correct outcomes, review time, total cost per successful task and end-to-end wait time. Include failures and retries.</p>
+    <p class="choice-sources">Further reading · <a href="https://agentskills.io/what-are-skills">Agent Skills</a> · <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol</a> · <a href="https://www.anthropic.com/engineering/building-effective-agents">Workflows and agents</a></p>
+  </div>
+</dialog>
 <dialog id="comparison" aria-labelledby="comparison-title"><div class="section-top"><h2 id="comparison-title">Your tool comparison</h2><button id="close-compare" type="button" class="reset-button" autofocus>Close ✕</button></div><p>Compare capabilities and setup. Confirm current pricing and permissions with each provider.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Tool comparison table"><table id="comparison-table"></table></div></dialog>
 </body></html>
